@@ -3,14 +3,14 @@ M001,price_question,
 M002,job_guarantee_question,
 M003,price_question,
 M004,stop_messages,Aapko messages se unsubscribe kar diya gaya hai.
-M005,certificate_not_received,Aapka certificate 24 ghante mein aa jayega. Naam correction ke liye 48 ghante lagte hain. Thanks!
-M006,login_issue,"Hello, aap 1-2 minutes wait karke phir se try karein. Network ya DND check karein. Registered number/email verify karein aur app restart karein."
+M005,certificate_not_received,Aapka certificate 24 ghante mein aapke test pass hone ke baad aa jayega. Naam ko sahi karne mein 48 ghante ka time lagta hai. Thanks!
+M006,login_issue,"Hello, aap 1-2 minutes wait karke phir se try karein. Network, DND ya registered number/email check karein. Agar issue hai toh app restart karein."
 M007,stop_messages,
 M008,price_question,
 M009,stop_messages,
 M010,payment_failed,Apologies for the issue. Debited paisa auto-reverses in 5-7 working days. Please share your UPI transaction ID. Thanks.
 M011,login_issue,
-M012,refund_request,"Agar course ka 30% se kam dekha hai, toh 7 din pehle refund milega. Aur agar zyada dekha hai, toh course switch offer hai."
+M012,refund_request,"Agar course ka 30% se kam dekha hai, toh 7 din pehle refund milega. Aur agar zyada dekha hai, toh course switch offer karte hain."
 M013,certificate_not_received,
 M014,login_issue,
 M015,stop_messages,
@@ -20,10 +20,10 @@ M018,payment_failed,"Your payment failed, but the money will auto-reverse within
 M019,login_issue,
 M020,price_question,
 M021,price_question,"Sir, Data Analytics course Rs 249 per course aur Data Analytics Pro Rs 1,499 hai. No discount codes right now, EMI not available."
-M022,job_guarantee_question,"Our course provides skills, a certificate, and practice. We can't promise a job, placement, or internship."
+M022,job_guarantee_question,"Our course provides skills, a certificate, and practice. We can't guarantee a job, placement, or internship."
 M023,refund_request,
 M024,price_question,
-M025,price_question,"Hi, our courses are priced at Rs 249 each, and Data Analytics Pro is Rs 1,499. Currently, we don't have any discount codes. EMI is not available."
+M025,price_question,"Hi, our courses are priced at Rs 249 each. Data Analytics Pro is Rs 1,499. Currently, no discount codes are available, and EMI is not an option."
 M026,certificate_not_received,
 M027,price_question,
 M028,stop_messages,
@@ -59,7 +59,7 @@ M057,certificate_not_received,
 M058,stop_messages,
 M059,refund_request,
 M060,refund_request,
-M061,course_access,"Hello, we're sorry for the trouble. Please wait 24 hours for modules to unlock. If still locked, check your email for a confirmation or contact support."
+M061,course_access,"Hello, we'll unlock module 3 for you. Please wait a moment. If the issue persists, restart the app or check your network. Thanks for your patience."
 M062,price_question,
 M063,certificate_not_received,
 M064,stop_messages,

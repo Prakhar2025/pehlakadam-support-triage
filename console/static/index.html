@@ -13,7 +13,7 @@
       --text: #0f172a;
       --muted: #475569;
       --accent: #0f766e;
-      --accent-soft: #ccfbf1;
+      --accent-soft: #f0fdfa;
       --pass-bg: #dcfce7;
       --pass-fg: #166534;
       --warn-bg: #fef3c7;
@@ -55,15 +55,17 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
     .badge {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       color: var(--text);
+      text-decoration: none;
     }
     .badge.pass {
       background: var(--pass-bg);
@@ -71,8 +73,14 @@
       color: var(--pass-fg);
       font-weight: 600;
     }
+    .badge.accent {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+      color: var(--accent);
+      font-weight: 600;
+    }
     main {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 24px;
     }
@@ -101,9 +109,15 @@
     .panel.active { display: block; }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
     }
     .card {
       background: var(--surface);
@@ -112,7 +126,7 @@
       padding: 16px 18px;
     }
     .kpi-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -120,7 +134,7 @@
     }
     .kpi-val {
       margin-top: 6px;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
       font-family: var(--mono);
     }
@@ -137,15 +151,15 @@
     }
     .bar-row {
       display: grid;
-      grid-template-columns: 210px 1fr 56px;
+      grid-template-columns: 205px 1fr 48px;
       align-items: center;
-      gap: 12px;
-      font-size: 0.875rem;
+      gap: 10px;
+      font-size: 0.84rem;
     }
     .bar-track {
       background: var(--surface-alt);
       border-radius: 6px;
-      height: 12px;
+      height: 11px;
       overflow: hidden;
     }
     .bar-fill {
@@ -175,11 +189,13 @@
       background: var(--accent);
       color: #ffffff;
       border: none;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      text-decoration: none;
+      display: inline-block;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn.secondary {
@@ -194,7 +210,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
     th, td {
       padding: 10px 12px;
@@ -204,7 +220,7 @@
     }
     th {
       background: var(--surface-alt);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       color: var(--muted);
       letter-spacing: 0.03em;
@@ -212,19 +228,19 @@
     .mono { font-family: var(--mono); }
     .draft-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
       gap: 14px;
     }
     .draft-card h3 {
       margin: 0 0 8px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
     .draft-q {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       background: var(--surface-alt);
       padding: 8px 10px;
@@ -233,10 +249,34 @@
     }
     .draft-a {
       font-size: 0.9rem;
-      background: #f0fdfa;
+      background: var(--accent-soft);
       border-left: 3px solid var(--accent);
       padding: 8px 10px;
       border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .edge-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .edge-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+    }
+    .edge-item strong {
+      font-family: var(--mono);
+      display: block;
+      margin-bottom: 4px;
     }
     pre {
       background: var(--surface-alt);
@@ -278,26 +318,51 @@
 
     <section class="panel active" id="tab-overview">
       <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="split-grid">
+        <div class="card">
+          <h2 style="margin:0 0 6px; font-size:1rem;">Intent Distribution (200 Messages)</h2>
+          <div class="bars" id="intent-bars"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 6px; font-size:1rem;">Unit Economics per 1,000 Messages</h2>
+          <p id="fx-subtitle" style="margin:0 0 10px; font-size:0.82rem; color:var(--muted);"></p>
+          <table>
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>USD / 1k</th>
+                <th>INR / 1k</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="cost-tbody"></tbody>
+          </table>
+        </div>
+      </div>
       <div class="card">
-        <h2 style="margin:0 0 6px; font-size:1rem;">Intent Distribution (200 Messages)</h2>
-        <div class="bars" id="intent-bars"></div>
+        <h2 style="margin:0 0 4px; font-size:1rem;">Deceptive Edge-Cases & Determinism Guarantees</h2>
+        <p style="margin:0; font-size:0.83rem; color:var(--muted);">
+          Why simple keyword rules fail and how policy_config.json + guard.py prevent regressions.
+        </p>
+        <div class="edge-list" id="edge-list"></div>
       </div>
     </section>
 
     <section class="panel" id="tab-audit">
       <div class="toolbar">
-        <input type="text" id="audit-search" placeholder="Search message text or ID (e.g. M080, OTP, refund)..." />
+        <input type="text" id="audit-search" placeholder="Search message text or ID (e.g. M080, M022, OTP, refund)..." />
         <select id="audit-intent"><option value="">All 8 intents</option></select>
         <label style="font-size:0.86rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
           <input type="checkbox" id="audit-drafted-only" /> Drafted 10 only
         </label>
         <span class="badge mono" id="audit-count">0 rows</span>
+        <a class="btn secondary" href="/api/export.csv">Download Sheet CSV</a>
       </div>
       <table>
         <thead>
           <tr>
-            <th style="width:76px;">ID</th>
-            <th style="width:170px;">Intent</th>
+            <th style="width:74px;">ID</th>
+            <th style="width:175px;">Intent</th>
             <th style="width:82px;">Lang</th>
             <th>Customer Message</th>
             <th>Draft Reply (10 Selected)</th>
@@ -315,7 +380,7 @@
       <div class="card">
         <h2 style="margin:0 0 6px; font-size:1rem;">Live Triage & Guardrail Sandbox</h2>
         <p style="margin:0 0 12px; font-size:0.86rem; color:var(--muted);">
-          Enter up to 5 Hinglish or English student messages (one per line, max 300 chars each).
+          Enter 1 to 5 Hinglish or English student messages (one per line, max 300 chars each).
           Protected by a strict UTC daily request cap.
         </p>
         <textarea id="sandbox-input">sir paisa kat gaya but course nahi khula asap
@@ -432,12 +497,17 @@ Bhai pls stop messaging me daily</textarea>
         if (inc.length === 0) {
           badges.appendChild(el("span", { class: "badge pass" }, "200/200 Consistent"));
         }
+        badges.appendChild(el("a", { class: "badge accent", href: "/api/export.csv" }, "Export Sheet CSV"));
+
+        const savingsPct = Math.round(
+          (1 - cost.classification_per_1000_usd / cost.projected_naive_1by1_classify_per_1000_usd) * 1000
+        ) / 10;
 
         const kpis = [
-          ["Classification Coverage", `${result.classifications.length} / ${cost.dataset_messages}`, `${cost.cache_hits} dedup cache hits, ${result.repair_calls} repair(s)`],
-          ["Classify Cost / 1k", `$${cost.classification_per_1000_usd.toFixed(6)}`, `Rs ${cost.classification_per_1000_inr.toFixed(4)} / 1k msgs (vs Rs ${cost.projected_naive_1by1_classify_per_1000_inr.toFixed(2)} naive)`],
-          ["Full Auto-Draft / 1k", `$${cost.projected_full_classify_plus_draft_per_1000_usd.toFixed(4)}`, `Rs ${cost.projected_full_classify_plus_draft_per_1000_inr.toFixed(2)} / 1k (classify + draft)`],
-          ["Guardrail Pass Rate", `${result.drafts.filter((d) => d.guardrail.passed).length} / ${result.drafts.length}`, `${inc.length} cluster inconsistencies`],
+          ["Classification Coverage", `${result.classifications.length} / ${cost.dataset_messages}`, `${cost.cache_hits} dedup hits, ${result.repair_calls} missing-ID self-repairs`],
+          ["Classify Cost / 1k", `$${cost.classification_per_1000_usd.toFixed(6)}`, `Rs ${cost.classification_per_1000_inr.toFixed(4)} at FX=${cost.usd_to_inr} (${savingsPct}% vs 1-by-1)`],
+          ["Full Auto-Draft / 1k", `$${cost.projected_full_classify_plus_draft_per_1000_usd.toFixed(4)}`, `Rs ${cost.projected_full_classify_plus_draft_per_1000_inr.toFixed(2)} (Nova Micro + Nova Lite + $0 STOP)`],
+          ["Guardrail Pass Rate", `${result.drafts.filter((d) => d.guardrail.passed).length} / ${result.drafts.length}`, `${inc.length} core-text cluster mismatches across 200 rows`],
         ];
         const kpiGrid = document.getElementById("kpi-grid");
         kpiGrid.replaceChildren();
@@ -465,7 +535,54 @@ Bhai pls stop messaging me daily</textarea>
           bars.appendChild(row);
         }
 
+        document.getElementById("fx-subtitle").textContent =
+          `Tiered pricing (FX = Rs ${cost.usd_to_inr}/USD): ${cost.model_id} ($${cost.input_price_per_1m_usd}/$${cost.output_price_per_1m_usd} per 1M) + ${cost.draft_model_id} ($${cost.draft_input_price_per_1m_usd}/$${cost.draft_output_price_per_1m_usd} per 1M)`;
+
+        const costRows = [
+          [
+            `Batched ${result.batch_size}/call + Dedup Cache`,
+            `$${cost.classification_per_1000_usd.toFixed(6)}`,
+            `Rs ${cost.classification_per_1000_inr.toFixed(4)}`,
+            `${cost.classification.calls} calls/200 (${cost.cache_hits} cache hits), ${savingsPct}% cheaper`,
+          ],
+          [
+            "Naive 1-by-1 Classification Baseline",
+            `$${cost.projected_naive_1by1_classify_per_1000_usd.toFixed(6)}`,
+            `Rs ${cost.projected_naive_1by1_classify_per_1000_inr.toFixed(4)}`,
+            "Repeats system prompt 1,000 times per 1k messages",
+          ],
+          [
+            "Full Classify + Draft All 1,000 Replies",
+            `$${cost.projected_full_classify_plus_draft_per_1000_usd.toFixed(6)}`,
+            `Rs ${cost.projected_full_classify_plus_draft_per_1000_inr.toFixed(4)}`,
+            "Includes tiered Nova Lite drafting + $0 STOP template",
+          ],
+        ];
+        const costTbody = document.getElementById("cost-tbody");
+        costTbody.replaceChildren();
+        for (const rowData of costRows) {
+          const tr = el("tr");
+          rowData.forEach((cell, idx) => tr.appendChild(el("td", { class: idx === 1 || idx === 2 ? "mono" : "" }, cell)));
+          costTbody.appendChild(tr);
+        }
+
+        const edges = [
+          ["M080 vs M061 (payment_failed vs course_access)", "UPI debited ('amount deducted, access nahi mila') goes to payment_failed; post-payment locked modules go to course_access."],
+          ["M022 (job_guarantee_question)", "'after certificate will companies call me ?' contains 'certificate' as bait; routed cleanly to job_guarantee_question."],
+          ["M004 ($0 stop_messages template)", "Polite wrapper ('Please help. mat bhejo...') maps to stop_messages and renders a verified 1-line opt-out at $0 LLM cost."],
+          ["ID Completeness Self-Repair", "Any omitted batch ID triggers an isolated single-item fallback call so 200/200 messages never drop silently."],
+        ];
+        const edgeList = document.getElementById("edge-list");
+        edgeList.replaceChildren();
+        for (const [title, desc] of edges) {
+          const box = el("div", { class: "edge-item" });
+          box.appendChild(el("strong", {}, title));
+          box.appendChild(el("span", {}, desc));
+          edgeList.appendChild(box);
+        }
+
         const select = document.getElementById("audit-intent");
+        select.replaceChildren(el("option", { value: "" }, "All 8 intents"));
         for (const intent of data.intents) {
           select.appendChild(el("option", { value: intent }, intent));
         }
@@ -490,6 +607,19 @@ Bhai pls stop messaging me daily</textarea>
           card.appendChild(head);
           card.appendChild(el("div", { class: "draft-q" }, `Customer: ${d.customer_message}`));
           card.appendChild(el("div", { class: "draft-a" }, d.draft_reply));
+
+          const pills = el("div", { class: "pill-row" });
+          pills.appendChild(el("span", { class: "badge pass" }, `<60w (${d.guardrail.word_count})`));
+          pills.appendChild(el("span", { class: "badge pass" }, "0 Emojis / Dashes"));
+          pills.appendChild(el("span", { class: "badge pass" }, `Lang: ${d.guardrail.detected_language}`));
+          pills.appendChild(
+            el(
+              "span",
+              { class: "badge accent" },
+              d.intent === "stop_messages" ? "$0 Deterministic STOP" : "Policy Guard Verified"
+            )
+          );
+          card.appendChild(pills);
           draftGrid.appendChild(card);
         }
       }

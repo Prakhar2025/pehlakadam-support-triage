@@ -81,19 +81,20 @@ never hand-estimated placeholders.
 
 Measured directly from `pehlakadam_triage.cli --provider bedrock --compare-uncached` using
 tiered routing (`us.amazon.nova-micro-v1:0` classifier at `$0.035/$0.14` per 1M,
-`us.amazon.nova-lite-v1:0` drafter at `$0.06/$0.24` per 1M, `FX = Rs 85.0/USD`):
+`us.amazon.nova-lite-v1:0` drafter at `$0.06/$0.24` per 1M, `FX = Rs 92.73/USD`):
 
 | Mode | Calls (per 200) | Input Tokens | Output Tokens | USD / 1,000 msgs | INR / 1,000 msgs |
 |---|---|---|---|---|---|
-| Batched 25/call (no cache) | 10 | 13,859 | 3,170 | `$0.004644` | `Rs 0.3948` |
-| Batched 25/call (with dedup cache) | 10 | 13,162 | 2,747 | `$0.004226` | `Rs 0.3592` |
-| Naive 1-by-1 baseline (projected) | 200 | - | - | `$0.035455` | `Rs 3.0137` |
-| Full classify + draft all 1,000 | - | - | - | `$0.057013` | `Rs 4.8461` |
+| Batched 25/call (no cache) | 11 | 14,725 | 3,175 | `$0.004799` | `Rs 0.4450` |
+| Batched 25/call (with dedup cache) | 9 | 12,293 | 2,742 | `$0.004071` | `Rs 0.3775` |
+| Naive 1-by-1 baseline (projected) | 200 | - | - | `$0.035463` | `Rs 3.2885` |
+| Full classify + draft all 1,000 | - | - | - | `$0.057231` | `Rs 5.3070` |
 
-Note on `Calls (per 200)`: Batch size 25 yields `8` batch calls for `200` uncached rows (`7` full
-batches + `1` partial tail of `23` unique rows after `27` dedup cache hits), plus automated
-per-item `classify_repair` calls whenever a batch omits an ID (`2-3` single-item repairs on live
-runs so coverage stays `200/200`). Drafting covered all `10` selected IDs (`9` `Nova Lite` calls +
-`1` `$0` deterministic `stop_messages` template), passing `10/10` guardrails on attempt 1.
+Note on `Calls (per 200)`: Uncached `200` rows ran across `8` batch calls (`25/call`) + `3`
+single-item `classify_repair` calls (`11` total). Dedup caching reduced `200` rows to `173`
+unique normalized messages across `7` batch calls (`6 * 25 + 23`) + `2` `classify_repair` calls
+(`9` total) while maintaining `200/200` ID coverage. Drafting covered all `10` selected IDs
+(`9` `Nova Lite` calls + `1` `$0` deterministic `stop_messages` template), passing `10/10`
+guardrails on attempt 1.
 
 

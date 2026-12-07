@@ -214,7 +214,7 @@
     }
   },
   "pricing": {
-    "usd_to_inr": 85.0,
+    "usd_to_inr": 92.73,
     "models": {
       "us.amazon.nova-micro-v1:0": {
         "input_per_1m_usd": 0.035,

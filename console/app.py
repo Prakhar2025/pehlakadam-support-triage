@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -153,6 +153,30 @@ def create_app(
             "intents": list(cfg.intents),
             "company": cfg.company,
         }
+
+    @application.get("/api/export.csv")
+    def export_csv() -> Response:
+        if not resolved_manifest.exists():
+            raise HTTPException(
+                status_code=404,
+                detail=f"Run manifest not found at {resolved_manifest}. Run the CLI first.",
+            )
+        import csv
+        import io
+
+        manifest = json.loads(resolved_manifest.read_text(encoding="utf-8"))
+        result = manifest.get("result", {})
+        drafts = {d["message_id"]: d["draft_reply"] for d in result.get("drafts", [])}
+        buf = io.StringIO()
+        writer = csv.writer(buf, lineterminator="\n")
+        writer.writerow(["message_id", "intent", "draft_reply"])
+        for row in result.get("classifications", []):
+            writer.writerow([row["message_id"], row["intent"], drafts.get(row["message_id"], "")])
+        return Response(
+            content=buf.getvalue(),
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="pehlakadam_results.csv"'},
+        )
 
     @application.post("/api/triage")
     def live_triage(payload: TriageRequest) -> dict[str, Any]:

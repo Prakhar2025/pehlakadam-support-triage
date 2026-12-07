@@ -307,3 +307,4 @@ def test_tiered_models_price_classification_and_drafting_separately() -> None:
         result.cost_report.classification.cost_usd + result.cost_report.drafting.cost_usd,
         rel=1e-6,
     )
+    assert config.pricing.usd_to_inr == pytest.approx(92.73)

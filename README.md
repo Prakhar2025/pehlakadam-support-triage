@@ -16,12 +16,12 @@ Automation** task.
   - `stop_messages`: `$0` declarative template in `policy_config.json`, still verified by `guard.py`
   - Portable fallback: `--provider gemini` (`gemini-2.5-flash`) with identical prompts & guardrails
 
-| Mode (per 1,000 messages) | API Calls (per 200) | Measured USD / 1k | INR / 1k (`FX=85`) | Savings vs 1-by-1 |
+| Mode (per 1,000 messages) | API Calls (per 200) | Measured USD / 1k | INR / 1k (`FX=92.73`) | Savings vs 1-by-1 |
 |---|---:|---:|---:|---:|
-| **Batched 25/call + Dedup Cache** | 10 (`8` batch + `2` repair / tail) | **`$0.004226`** | **`Rs 0.3592`** | **88.1% lower** |
-| Batched 25/call (no cache) | 10 (`8` batch + `2` repair / tail) | `$0.004644` | `Rs 0.3948` | 86.9% lower |
-| Naive 1-by-1 baseline (projected) | 200 | `$0.035455` | `Rs 3.0137` | baseline |
-| Full pipeline (classify + auto-draft all 1k) | - | `$0.057013` | `Rs 4.8461` | - |
+| **Batched 25/call + Dedup Cache** | 9 (`7` batch + `2` repair) | **`$0.004071`** | **`Rs 0.3775`** | **88.5% lower** |
+| Batched 25/call (no cache) | 11 (`8` batch + `3` repair) | `$0.004799` | `Rs 0.4450` | 86.5% lower |
+| Naive 1-by-1 baseline (projected) | 200 | `$0.035463` | `Rs 3.2885` | baseline |
+| Full pipeline (classify + auto-draft all 1k) | - | `$0.057231` | `Rs 5.3070` | - |
 
 > Full methodology, failure log, and every measured figure are in [docs/03-EVAL-AND-COST.md](docs/03-EVAL-AND-COST.md)
 > and [out/eval_report.md](out/eval_report.md). Genuine bugs caught and fixes are logged in

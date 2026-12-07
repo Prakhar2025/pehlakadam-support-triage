@@ -104,6 +104,13 @@ def test_console_serves_ui_audit_and_policy() -> None:
     assert len(policy.json()["config"]["intents"]) == 8
     assert "5-7 working days" in policy.json()["drafter_system_prompt"]
 
+    export_res = client.get("/api/export.csv")
+    assert export_res.status_code == 200
+    assert "text/csv" in export_res.headers["content-type"]
+    csv_lines = [ln for ln in export_res.text.splitlines() if ln.strip()]
+    assert csv_lines[0] == "message_id,intent,draft_reply"
+    assert len(csv_lines) == 201
+
 
 def test_console_live_sandbox_validation_and_daily_cap() -> None:
     app = create_app(
