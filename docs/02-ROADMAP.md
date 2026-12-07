@@ -51,12 +51,12 @@ cost report generated, all tests/lint/typechecks pass.
 Goal: interactive reviewer demo, CI pipeline, README quickstart, public Google Sheet export,
 and final Youform answers.
 
-- [ ] `console/app.py` + `console/static/index.html`: FastAPI + vanilla HTML/CSS/JS audit console
-      and live test sandbox (strict per-request limits + optional daily budget counter)
-- [ ] `.github/workflows/ci.yml`: automated `ruff`, `mypy`, and `pytest` on push
-- [ ] `README.md`: crisp overview, measured metrics, 3-minute quickstart, and live-call edit guide
+- [x] `console/app.py` + `console/static/index.html`: FastAPI + vanilla HTML/CSS/JS audit console
+      and live test sandbox (strict per-request limits + UTC daily budget cap)
+- [x] `.github/workflows/ci.yml`: automated `ruff`, `mypy`, and `pytest` on push
+- [x] `README.md`: crisp overview, measured metrics, 3-minute quickstart, and live-call edit guide
 - [ ] Import `out/pehlakadam_results.csv` to a public Google Sheet (`Anyone with the link can view`)
-- [ ] Push clean commit history to `github.com/Prakhar2025/pehlakadam-support-triage`
+- [x] Push clean commit history to `github.com/Prakhar2025/pehlakadam-support-triage`
 
 Acceptance: fresh clone runs CI + console cleanly, public Google Sheet matches schema, Youform
 ready to submit ahead of Thu 10 Dec, 11:59 PM IST.
