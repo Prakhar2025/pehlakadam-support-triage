@@ -7,7 +7,7 @@ focused Conventional Commit before moving to the next stage.
 
 - [x] Initialize git repository, `.gitignore`, `.env.example`, and `pyproject.toml`
 - [x] Author design docs (`00-PROJECT-BRIEF.md` through `05-RUNBOOK.md`, `what-broke.md`, `README.md`)
-- [ ] Review docs and architecture decisions with user before writing application code
+- [x] Review docs and architecture decisions with user before writing application code
 
 Acceptance: repo structure clean, zero em/en dashes, design locked.
 
@@ -16,12 +16,12 @@ Acceptance: repo structure clean, zero em/en dashes, design locked.
 Goal: build and unit-test the `"Models propose, code decides"` verification layer before
 calling any LLM API.
 
-- [ ] `src/pehlakadam_triage/policy.py` + `policy_config.json`: exact 8 `Intent` enums,
+- [x] `src/pehlakadam_triage/policy.py` + `policy_config.json`: exact 8 `Intent` enums,
       declarative rules, normalization helper, and prompt loader
-- [ ] `src/pehlakadam_triage/guard.py`: deterministic validator covering `< 60` word cap,
+- [x] `src/pehlakadam_triage/guard.py`: deterministic validator covering `< 60` word cap,
       zero emojis, 1-line `stop_messages`, banned promises, required intent facts, and
       Hinglish/English alignment
-- [ ] `tests/test_policy_and_guard.py`: thorough unit tests for edge cases and failure modes
+- [x] `tests/test_policy_and_guard.py`: thorough unit tests for edge cases and failure modes
 
 Acceptance: `py -3.12 -m pytest`, `ruff check`, and `mypy src` pass green.
 

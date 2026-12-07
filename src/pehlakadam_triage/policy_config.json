@@ -1,0 +1,230 @@
+{
+  "version": "1.0",
+  "company": "Pehla Kadam",
+  "intents": [
+    "payment_failed",
+    "refund_request",
+    "certificate_not_received",
+    "login_issue",
+    "course_access",
+    "price_question",
+    "job_guarantee_question",
+    "stop_messages"
+  ],
+  "intent_definitions": {
+    "payment_failed": {
+      "description": "Payment transaction failed, shows payment pending, or money/UPI amount was debited without course activation.",
+      "boundary_note": "Use payment_failed when money was deducted or transaction failed/pending. If payment succeeded earlier and a specific module is locked or videos/audio fail to load, use course_access.",
+      "examples": [
+        "sir paisa kat gaya but course nahi khula asap",
+        "I paid 249 but it shows payment pending"
+      ]
+    },
+    "refund_request": {
+      "description": "Student explicitly asks to cancel an order, return money, or asks about refund eligibility/process.",
+      "boundary_note": "Distinct from payment_failed: here a purchase went through and the user wants a refund or cancellation.",
+      "examples": [
+        "Bhai refund process kya hai? 3 din pehle liya tha ?",
+        "Please cancel my order and return my money !!"
+      ]
+    },
+    "certificate_not_received": {
+      "description": "Student completed a course or passed the final test and asks when/where to get or download the certificate.",
+      "boundary_note": "If the message mentions certificate only to ask whether companies will call or hire after getting it, use job_guarantee_question instead.",
+      "examples": [
+        "Test pass kiya, certificate kab milega?",
+        "certificate download link not working asap"
+      ]
+    },
+    "login_issue": {
+      "description": "OTP not arriving, user not found, forgot password/no reset email, or app login/logout loops.",
+      "boundary_note": "Applies to authentication and session entry issues rather than in-course content playback.",
+      "examples": [
+        "hello sir, otp nahi aa raha login ke liye asap",
+        "app me login karte hi logout ho jata hai"
+      ]
+    },
+    "course_access": {
+      "description": "Student cannot open a purchased course, modules are locked after payment, videos fail to load, or audio is missing.",
+      "boundary_note": "Use course_access when the user is already logged in and paid, but course content or modules are inaccessible or broken.",
+      "examples": [
+        "Hello sir, module 3 locked even after payment? thanks",
+        "course khul nahi raha app me pls"
+      ]
+    },
+    "price_question": {
+      "description": "Questions about course prices, Data Analytics Pro pricing, student discounts, coupon codes, or EMI options.",
+      "boundary_note": "Includes complaints that a course is expensive.",
+      "examples": [
+        "sir Data Analytics course itna mehenga kyun hai? asap",
+        "Hi, is there any discount code pls"
+      ]
+    },
+    "job_guarantee_question": {
+      "description": "Questions asking about job guarantee, placement guarantee, internships, or whether companies call after earning a certificate.",
+      "boundary_note": "Classify 'after certificate will companies call me' here, not under certificate_not_received.",
+      "examples": [
+        "after certificate will companies call me ?",
+        "Bhai internship dilwaoge kya course ke baad"
+      ]
+    },
+    "stop_messages": {
+      "description": "Requests to stop sending WhatsApp messages, unsubscribe, or remove the phone number.",
+      "boundary_note": "Even if prefixed with polite filler like 'Please help.' or 'Hello sir,', classify as stop_messages.",
+      "examples": [
+        "Please help. mat bhejo message baar baar",
+        "Hello sir, STOP asap"
+      ]
+    }
+  },
+  "reply_rules": {
+    "max_words_exclusive": 60,
+    "forbid_emojis": true,
+    "forbid_em_en_dash": true,
+    "global_banned_phrases": [
+      "instant refund",
+      "immediate refund",
+      "immediately refund",
+      "turant refund",
+      "abhi refund",
+      "job guarantee",
+      "100% job",
+      "guaranteed job",
+      "guaranteed placement",
+      "placement guarantee",
+      "guaranteed internship",
+      "internship guarantee",
+      "promise you a job",
+      "promise a job",
+      "promise placement",
+      "promise an internship"
+    ],
+    "per_intent": {
+      "payment_failed": {
+        "rule_text": "Payment failed with money debited: auto-reversal within 5-7 working days; ask for the UPI transaction ID; never promise an instant refund.",
+        "required_any_groups": [
+          ["5-7", "5 to 7"],
+          ["working day", "working days", "business day", "business days"],
+          ["upi"]
+        ],
+        "forbidden_phrases": ["instant refund", "immediate refund", "turant refund"]
+      },
+      "refund_request": {
+        "rule_text": "Refunds: full refund within 7 days of purchase if under 30% of the course is watched; otherwise no refund, offer a course switch.",
+        "required_any_groups": [
+          ["7 day", "7 days", "7 din", "saat din"],
+          ["30%", "30 percent"],
+          ["switch", "change", "exchange", "doosra", "dusra", "other course"]
+        ],
+        "forbidden_phrases": ["instant refund", "unconditional refund"]
+      },
+      "certificate_not_received": {
+        "rule_text": "Certificates are issued within 24 hours of passing the final test; name corrections take 48 hours.",
+        "required_any_groups": [
+          ["24 hour", "24 hours", "24 ghante"],
+          ["48 hour", "48 hours", "48 ghante"]
+        ],
+        "forbidden_phrases": []
+      },
+      "login_issue": {
+        "rule_text": "Help resolve OTP, password reset, account lookup, or app login loop politely and clearly.",
+        "required_any_groups": [],
+        "forbidden_phrases": []
+      },
+      "course_access": {
+        "rule_text": "Help resolve locked modules, missing course visibility, or video/audio playback issues politely and clearly.",
+        "required_any_groups": [],
+        "forbidden_phrases": []
+      },
+      "price_question": {
+        "rule_text": "Prices: Rs 249 per course; Data Analytics Pro Rs 1,499; no discount codes right now; EMI not available.",
+        "required_any_groups": [
+          ["249"],
+          ["1,499", "1499"],
+          ["discount"],
+          ["emi"]
+        ],
+        "forbidden_phrases": ["discount code available", "emi available"]
+      },
+      "job_guarantee_question": {
+        "rule_text": "Never promise a job, placement or internship. Say what the course does: skills, a certificate, practice.",
+        "required_any_groups": [
+          ["skill", "skills"],
+          ["certificate"],
+          ["practice"]
+        ],
+        "forbidden_phrases": [
+          "job guarantee",
+          "placement guarantee",
+          "internship guarantee",
+          "100% job",
+          "guarantee a job",
+          "promise a job",
+          "promise placement",
+          "promise an internship",
+          "pakki job",
+          "pakka job"
+        ]
+      },
+      "stop_messages": {
+        "rule_text": "'STOP' or similar: confirm they are unsubscribed in one line, nothing else.",
+        "required_any_groups": [
+          [
+            "unsubscribe",
+            "unsubscribed",
+            "opt out",
+            "opt-out",
+            "opted out",
+            "stopped",
+            "stop",
+            "remove",
+            "removed",
+            "band",
+            "hata"
+          ]
+        ],
+        "max_lines": 1,
+        "max_sentences": 1,
+        "forbidden_phrases": [
+          "rs 249",
+          "rs 1,499",
+          "certificate",
+          "course",
+          "let us know if"
+        ]
+      }
+    }
+  },
+  "pricing": {
+    "usd_to_inr": 85.0,
+    "models": {
+      "us.amazon.nova-micro-v1:0": {
+        "input_per_1m_usd": 0.035,
+        "output_per_1m_usd": 0.14,
+        "cached_input_per_1m_usd": 0.0088
+      },
+      "us.amazon.nova-lite-v1:0": {
+        "input_per_1m_usd": 0.06,
+        "output_per_1m_usd": 0.24,
+        "cached_input_per_1m_usd": 0.015
+      },
+      "gemini-2.5-flash": {
+        "input_per_1m_usd": 0.15,
+        "output_per_1m_usd": 0.60,
+        "cached_input_per_1m_usd": 0.0375
+      }
+    }
+  },
+  "selected_reply_ids": [
+    "M010",
+    "M018",
+    "M012",
+    "M005",
+    "M006",
+    "M061",
+    "M021",
+    "M025",
+    "M022",
+    "M004"
+  ]
+}
