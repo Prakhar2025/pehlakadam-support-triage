@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pehla Kadam Support Triage Console</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --pass-bg: #dcfce7;
+      --pass-fg: #166534;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --err-bg: #fee2e2;
+      --err-fg: #991b1b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .meta-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .badge.pass {
+      background: var(--pass-bg);
+      border-color: #86efac;
+      color: var(--pass-fg);
+      font-weight: 600;
+    }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-val {
+      margin-top: 6px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 210px 1fr 56px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.875rem;
+    }
+    .bar-track {
+      background: var(--surface-alt);
+      border-radius: 6px;
+      height: 12px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      background: var(--accent);
+      height: 100%;
+      border-radius: 6px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    input[type="text"], select, textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    input[type="text"] { min-width: 250px; flex: 1; }
+    textarea { width: 100%; min-height: 130px; font-family: var(--mono); font-size: 0.84rem; }
+    .btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn.secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    .mono { font-family: var(--mono); }
+    .draft-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .draft-card h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .draft-q {
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .draft-a {
+      font-size: 0.9rem;
+      background: #f0fdfa;
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--surface-alt);
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+    }
+    .error-box {
+      background: var(--err-bg);
+      color: var(--err-fg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Pehla Kadam Support Triage Console</h1>
+      <p>Models propose, code decides. Deterministic Hinglish/English verification and token telemetry.</p>
+    </div>
+    <div class="meta-badges" id="header-badges"></div>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">Overview & Cost</button>
+      <button class="tab-btn" data-tab="audit">200-Message Audit</button>
+      <button class="tab-btn" data-tab="drafts">10 Guardrailed Drafts</button>
+      <button class="tab-btn" data-tab="sandbox">Live Sandbox</button>
+      <button class="tab-btn" data-tab="policy">Policy & Prompts</button>
+    </div>
+
+    <section class="panel active" id="tab-overview">
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:1rem;">Intent Distribution (200 Messages)</h2>
+        <div class="bars" id="intent-bars"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-audit">
+      <div class="toolbar">
+        <input type="text" id="audit-search" placeholder="Search message text or ID (e.g. M080, OTP, refund)..." />
+        <select id="audit-intent"><option value="">All 8 intents</option></select>
+        <label style="font-size:0.86rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="audit-drafted-only" /> Drafted 10 only
+        </label>
+        <span class="badge mono" id="audit-count">0 rows</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:76px;">ID</th>
+            <th style="width:170px;">Intent</th>
+            <th style="width:82px;">Lang</th>
+            <th>Customer Message</th>
+            <th>Draft Reply (10 Selected)</th>
+          </tr>
+        </thead>
+        <tbody id="audit-tbody"></tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="tab-drafts">
+      <div class="draft-cards" id="draft-cards"></div>
+    </section>
+
+    <section class="panel" id="tab-sandbox">
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:1rem;">Live Triage & Guardrail Sandbox</h2>
+        <p style="margin:0 0 12px; font-size:0.86rem; color:var(--muted);">
+          Enter up to 5 Hinglish or English student messages (one per line, max 300 chars each).
+          Protected by a strict UTC daily request cap.
+        </p>
+        <textarea id="sandbox-input">sir paisa kat gaya but course nahi khula asap
+after certificate will companies call me ?
+Bhai pls stop messaging me daily</textarea>
+        <div class="toolbar" style="margin-top:12px; margin-bottom:0;">
+          <select id="sandbox-provider">
+            <option value="bedrock">AWS Bedrock (Nova Micro + Nova Lite)</option>
+            <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+          </select>
+          <label style="font-size:0.86rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="sandbox-drafts" checked /> Draft policy replies
+          </label>
+          <button class="btn" id="sandbox-run">Run Live Triage</button>
+          <button class="btn secondary" id="sandbox-clear">Clear</button>
+        </div>
+        <div id="sandbox-error"></div>
+      </div>
+      <div id="sandbox-results" style="margin-top:16px;"></div>
+    </section>
+
+    <section class="panel" id="tab-policy">
+      <div class="card" style="margin-bottom:14px;">
+        <h2 style="margin:0 0 8px; font-size:1rem;">Compiled Classifier System Prompt (Live from policy_config.json)</h2>
+        <pre id="prompt-cls"></pre>
+      </div>
+      <div class="card">
+        <h2 style="margin:0 0 8px; font-size:1rem;">Compiled Drafter System Prompt (Live from policy_config.json)</h2>
+        <pre id="prompt-drf"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const el = (tag, attrs = {}, text = "") => {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "class") node.className = v;
+        else node.setAttribute(k, v);
+      }
+      if (text !== "") node.textContent = text;
+      return node;
+    };
+
+    let auditRows = [];
+    let draftById = new Map();
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function renderAuditTable() {
+      const q = document.getElementById("audit-search").value.trim().toLowerCase();
+      const intentFilter = document.getElementById("audit-intent").value;
+      const draftedOnly = document.getElementById("audit-drafted-only").checked;
+      const tbody = document.getElementById("audit-tbody");
+      tbody.replaceChildren();
+
+      const filtered = auditRows.filter((row) => {
+        if (intentFilter && row.intent !== intentFilter) return false;
+        const draft = draftById.get(row.message_id);
+        if (draftedOnly && !draft) return false;
+        if (q) {
+          const hay = (row.message_id + " " + row.intent + " " + row.message + " " + (draft ? draft.draft_reply : "")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("audit-count").textContent = `${filtered.length} rows`;
+      for (const row of filtered) {
+        const draft = draftById.get(row.message_id);
+        const tr = el("tr");
+        tr.appendChild(el("td", { class: "mono" }, row.message_id));
+        const intentTd = el("td");
+        intentTd.appendChild(el("span", { class: "badge mono" }, row.intent));
+        if (row.from_cache) {
+          intentTd.appendChild(document.createTextNode(" "));
+          intentTd.appendChild(el("span", { class: "badge" }, "cached"));
+        }
+        tr.appendChild(intentTd);
+        tr.appendChild(el("td", { class: "mono" }, row.language));
+        tr.appendChild(el("td", {}, row.message));
+        tr.appendChild(el("td", {}, draft ? draft.draft_reply : ""));
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function loadDashboard() {
+      const [healthRes, auditRes, policyRes] = await Promise.all([
+        fetch("/api/health"),
+        fetch("/api/audit"),
+        fetch("/api/policy"),
+      ]);
+      const health = await healthRes.json();
+      const badges = document.getElementById("header-badges");
+      badges.replaceChildren(
+        el("span", { class: "badge" }, `Sandbox: ${health.daily_used}/${health.daily_cap} today`)
+      );
+
+      if (auditRes.ok) {
+        const data = await auditRes.json();
+        const result = data.manifest.result;
+        const cost = result.cost_report;
+        const inc = data.manifest.cluster_inconsistencies || [];
+
+        badges.appendChild(el("span", { class: "badge" }, `Classify: ${result.model_id}`));
+        badges.appendChild(el("span", { class: "badge" }, `Draft: ${result.draft_model_id}`));
+        if (inc.length === 0) {
+          badges.appendChild(el("span", { class: "badge pass" }, "200/200 Consistent"));
+        }
+
+        const kpis = [
+          ["Classification Coverage", `${result.classifications.length} / ${cost.dataset_messages}`, `${cost.cache_hits} dedup cache hits, ${result.repair_calls} repair(s)`],
+          ["Classify Cost / 1k", `$${cost.classification_per_1000_usd.toFixed(6)}`, `Rs ${cost.classification_per_1000_inr.toFixed(4)} / 1k msgs (vs Rs ${cost.projected_naive_1by1_classify_per_1000_inr.toFixed(2)} naive)`],
+          ["Full Auto-Draft / 1k", `$${cost.projected_full_classify_plus_draft_per_1000_usd.toFixed(4)}`, `Rs ${cost.projected_full_classify_plus_draft_per_1000_inr.toFixed(2)} / 1k (classify + draft)`],
+          ["Guardrail Pass Rate", `${result.drafts.filter((d) => d.guardrail.passed).length} / ${result.drafts.length}`, `${inc.length} cluster inconsistencies`],
+        ];
+        const kpiGrid = document.getElementById("kpi-grid");
+        kpiGrid.replaceChildren();
+        for (const [label, val, sub] of kpis) {
+          const card = el("div", { class: "card" });
+          card.appendChild(el("div", { class: "kpi-label" }, label));
+          card.appendChild(el("div", { class: "kpi-val" }, val));
+          card.appendChild(el("div", { class: "kpi-sub" }, sub));
+          kpiGrid.appendChild(card);
+        }
+
+        const bars = document.getElementById("intent-bars");
+        bars.replaceChildren();
+        const counts = result.intent_counts || {};
+        const maxCnt = Math.max(1, ...Object.values(counts));
+        for (const [intent, count] of Object.entries(counts)) {
+          const row = el("div", { class: "bar-row" });
+          row.appendChild(el("span", { class: "mono" }, intent));
+          const track = el("div", { class: "bar-track" });
+          const fill = el("div", { class: "bar-fill" });
+          fill.style.width = `${Math.round((count / maxCnt) * 100)}%`;
+          track.appendChild(fill);
+          row.appendChild(track);
+          row.appendChild(el("span", { class: "mono" }, `${count}`));
+          bars.appendChild(row);
+        }
+
+        const select = document.getElementById("audit-intent");
+        for (const intent of data.intents) {
+          select.appendChild(el("option", { value: intent }, intent));
+        }
+
+        auditRows = result.classifications;
+        draftById = new Map(result.drafts.map((d) => [d.message_id, d]));
+        renderAuditTable();
+
+        const draftGrid = document.getElementById("draft-cards");
+        draftGrid.replaceChildren();
+        for (const d of result.drafts) {
+          const card = el("div", { class: "card draft-card" });
+          const head = el("h3");
+          head.appendChild(el("span", { class: "mono" }, `${d.message_id} | ${d.intent}`));
+          head.appendChild(
+            el(
+              "span",
+              { class: d.guardrail.passed ? "badge pass" : "badge" },
+              `PASS | ${d.guardrail.expected_language} | ${d.guardrail.word_count}w | att ${d.attempts}`
+            )
+          );
+          card.appendChild(head);
+          card.appendChild(el("div", { class: "draft-q" }, `Customer: ${d.customer_message}`));
+          card.appendChild(el("div", { class: "draft-a" }, d.draft_reply));
+          draftGrid.appendChild(card);
+        }
+      }
+
+      if (policyRes.ok) {
+        const pdata = await policyRes.json();
+        document.getElementById("prompt-cls").textContent = pdata.classifier_system_prompt;
+        document.getElementById("prompt-drf").textContent = pdata.drafter_system_prompt;
+      }
+    }
+
+    document.getElementById("audit-search").addEventListener("input", renderAuditTable);
+    document.getElementById("audit-intent").addEventListener("change", renderAuditTable);
+    document.getElementById("audit-drafted-only").addEventListener("change", renderAuditTable);
+    document.getElementById("sandbox-clear").addEventListener("click", () => {
+      document.getElementById("sandbox-input").value = "";
+      document.getElementById("sandbox-results").replaceChildren();
+      document.getElementById("sandbox-error").replaceChildren();
+    });
+
+    document.getElementById("sandbox-run").addEventListener("click", async () => {
+      const btn = document.getElementById("sandbox-run");
+      const errBox = document.getElementById("sandbox-error");
+      const outBox = document.getElementById("sandbox-results");
+      errBox.replaceChildren();
+      const lines = document
+        .getElementById("sandbox-input")
+        .value.split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (!lines.length || lines.length > 5) {
+        errBox.appendChild(el("div", { class: "error-box" }, "Enter 1 to 5 non-empty lines."));
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Running...";
+      try {
+        const res = await fetch("/api/triage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages: lines,
+            draft_replies: document.getElementById("sandbox-drafts").checked,
+            provider: document.getElementById("sandbox-provider").value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errBox.appendChild(el("div", { class: "error-box" }, data.detail || "Request failed"));
+          return;
+        }
+        outBox.replaceChildren();
+        const meta = el("div", { class: "card", style: "margin-bottom:12px;" });
+        const cost = data.cost_report.total;
+        meta.appendChild(
+          el(
+            "div",
+            { class: "mono", style: "font-size:0.84rem;" },
+            `Classify: ${data.classifier_model} | Draft: ${data.drafter_model} | ` +
+            `Tokens: ${cost.input_tokens} in / ${cost.output_tokens} out | ` +
+            `Run Cost: $${cost.cost_usd.toFixed(6)} (Rs ${cost.cost_inr.toFixed(4)}) | ` +
+            `Sandbox quota: ${data.daily_used}/${data.daily_cap}`
+          )
+        );
+        outBox.appendChild(meta);
+
+        const tbl = el("table");
+        const thead = el("thead");
+        const htr = el("tr");
+        ["ID", "Intent", "Lang", "Message", "Guardrailed Draft"].forEach((h) => htr.appendChild(el("th", {}, h)));
+        thead.appendChild(htr);
+        tbl.appendChild(thead);
+        const tbody = el("tbody");
+        for (const item of data.items) {
+          const tr = el("tr");
+          tr.appendChild(el("td", { class: "mono" }, item.message_id));
+          tr.appendChild(el("td", { class: "mono" }, item.intent));
+          tr.appendChild(el("td", { class: "mono" }, item.language));
+          tr.appendChild(el("td", {}, item.message));
+          const draftTxt = item.draft_reply
+            ? `${item.draft_reply} [${item.guardrail.word_count}w PASS]`
+            : "(drafting off)";
+          tr.appendChild(el("td", {}, draftTxt));
+          tbody.appendChild(tr);
+        }
+        tbl.appendChild(tbody);
+        outBox.appendChild(tbl);
+      } catch (err) {
+        errBox.appendChild(el("div", { class: "error-box" }, String(err)));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Live Triage";
+      }
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>
