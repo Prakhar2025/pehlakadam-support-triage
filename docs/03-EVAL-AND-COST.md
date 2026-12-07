@@ -55,8 +55,8 @@ cost_per_1000 = cost_per_200 * 5
 ### Modes We Benchmark and Compare
 
 1. **Baseline (1 message per API call, unbatched):**
-   - Pays the ~450-token system prompt + policy instructions 200 times (`~90,000+` redundant
-     system-prompt input tokens per 200 messages, or `~450,000` per 1,000).
+   - Pays the full system prompt and policy rules 200 times per 200 messages (`1,000` times per
+     `1,000` messages), creating massive redundant input token overhead.
 2. **Batched (`25` messages per API call, uncached):**
    - Pays the system prompt only 8 times for 200 messages (`40` calls per 1,000 messages).
 3. **Batched + Normalized Dedup Cache (Production Mode):**
@@ -71,7 +71,8 @@ cost_per_1000 = cost_per_200 * 5
 
 - **AWS Bedrock `us.amazon.nova-micro-v1:0`:** `$0.035 / 1M` input tokens, `$0.14 / 1M` output tokens.
 - **AWS Bedrock `us.amazon.nova-lite-v1:0`:** `$0.06 / 1M` input tokens, `$0.24 / 1M` output tokens.
-- INR conversions use a fixed documented rate (`Rs 85 / USD`, stated explicitly in the report).
+- INR conversions use an explicit, configurable USD-to-INR rate recorded in the run manifest
+  (never hidden inside opaque constants).
 
 All final numbers in `Part 1` of the Youform will be populated strictly from real measured runs,
 never hand-estimated placeholders.

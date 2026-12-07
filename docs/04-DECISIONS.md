@@ -35,7 +35,7 @@ backed by an optional normalized-text deduplication cache.
 `guard.py` rather than relying on LLM self-verification alone.
 
 **Why:**
-- LLMs routinely slip emojis (`🙏`, `😊`), drift past 60 words, add polite extra sentences to
+- LLMs routinely slip conversational emojis, drift past 60 words, add polite extra sentences to
   `STOP` confirmations, or soften `"never promise a job"` disclaimers.
 - Deterministic checks guarantee hard invariants (word count `< 60`, zero emojis, single-line
   `stop_messages`, banned promise phrases, required pricing/SLA tokens) and feed specific failure
