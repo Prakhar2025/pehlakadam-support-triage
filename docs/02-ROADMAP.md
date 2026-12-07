@@ -30,17 +30,18 @@ Acceptance: `py -3.12 -m pytest`, `ruff check`, and `mypy src` pass green.
 Goal: classify all 200 messages accurately, draft 10 policy-verified replies, audit edge cases,
 and record real measured token costs.
 
-- [ ] `src/pehlakadam_triage/llm.py`: AWS Bedrock (`us.amazon.nova-micro-v1:0`) primary client
-      plus optional `Gemini` adapter (`--provider gemini`) returning exact API token usage
-- [ ] `src/pehlakadam_triage/pipeline.py`: batched classifier (`25 msgs/call`), normalization
-      dedup cache (`--no-cache` toggle), retry/repair fallback, and 10-reply draft+guard loop
-- [ ] `src/pehlakadam_triage/cost.py` & `export.py`: measured token/USD/INR per-1,000 math,
+- [x] `src/pehlakadam_triage/llm.py`: AWS Bedrock (`us.amazon.nova-micro-v1:0` /
+      `us.amazon.nova-lite-v1:0`) client plus optional `Gemini` adapter (`--provider gemini`)
+      returning exact API token usage
+- [x] `src/pehlakadam_triage/pipeline.py`: batched classifier (`25 msgs/call`), normalization
+      dedup cache (`--no-cache` toggle), retry/repair fallback, tiered drafting, and guard loop
+- [x] `src/pehlakadam_triage/cost.py` & `export.py`: measured token/USD/INR per-1,000 math,
       CSV exporter (`message_id, intent, draft_reply`), and Markdown eval/cost report
-- [ ] Run live against `support_messages_200.csv` (both `--no-cache` and cached modes), audit all
-      200 labels manually on tricky clusters (`M022`, `M061`, `M010`, `M004`), and update
+- [x] Run live against `support_messages_200.csv` (both `--no-cache` and cached modes), audit all
+      200 labels manually on tricky clusters (`M022`, `M061`, `M010`, `M004`, `M080`), and update
       `docs/what-broke.md` with real failures caught
-- [ ] Unit tests with mocked providers covering JSON parse recovery, missing-ID fallback, and
-      guardrail retry loops
+- [x] Unit tests with mocked providers covering JSON parse recovery, missing-ID fallback,
+      tiered cost accounting, and guardrail retry loops
 
 Acceptance: 200/200 messages classified cleanly, 10/10 replies pass all guardrails, real measured
 cost report generated, all tests/lint/typechecks pass.

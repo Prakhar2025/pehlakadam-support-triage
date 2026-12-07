@@ -65,3 +65,18 @@ optional and protected by a hard DynamoDB daily cap (`DAILY_CAP = 100`).
   (`<= 5` messages, `<= 300` chars) makes runaway AWS bills impossible while keeping the precomputed
   200-message audit tab completely zero-cost.
 
+## ADR-006: Tiered Routing (`Nova Micro` Classification + `Nova Lite` Drafting)
+
+**Decision:** Route high-volume 25-message classification to `us.amazon.nova-micro-v1:0`
+(`$0.035/$0.14` per 1M) and customer-facing reply drafting to `us.amazon.nova-lite-v1:0`
+(`$0.06/$0.24` per 1M).
+
+**Why:**
+- Classification only outputs constrained JSON labels (`message_id` + `intent`) where `Nova Micro`
+  achieves `200/200` label consistency at `Rs 0.3592` per 1,000 messages (~8.4x cheaper than 1-by-1).
+- Hinglish WhatsApp copywriting is customer-facing and requires clean tone without misspelled brand/course
+  terms or awkward literal translations. Upgrading only the selective drafting step to `Nova Lite`
+  eliminated draft repair retries (`10/10` pass on attempt 1) while keeping full classify+draft unit
+  economics under `Rs 5` per 1,000 messages (`$0.0570 / 1k`).
+
+

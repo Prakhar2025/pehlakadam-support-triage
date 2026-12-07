@@ -1,0 +1,1941 @@
+{
+  "generated_at_utc": "2026-12-07T13:45:11.353165+00:00",
+  "cluster_inconsistencies": [],
+  "result": {
+    "provider": "bedrock",
+    "model_id": "us.amazon.nova-micro-v1:0",
+    "draft_provider": "bedrock",
+    "draft_model_id": "us.amazon.nova-lite-v1:0",
+    "batch_size": 25,
+    "cache_enabled": true,
+    "classifications": [
+      {
+        "message_id": "M001",
+        "received_at": "2026-11-10 09:55",
+        "message": "Pls reply price kya hai spoken english ka",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M002",
+        "received_at": "2026-11-12 19:02",
+        "message": "Please help. do you give placement guarantee asap",
+        "intent": "job_guarantee_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M003",
+        "received_at": "2026-11-24 20:48",
+        "message": "Urgent!! student discount milega?",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M004",
+        "received_at": "2026-11-06 19:16",
+        "message": "Please help. mat bhejo message baar baar",
+        "intent": "stop_messages",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M005",
+        "received_at": "2026-11-24 22:19",
+        "message": "Urgent!! Test pass kiya, certificate kab milega? thanks",
+        "intent": "certificate_not_received",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M006",
+        "received_at": "2026-11-12 08:26",
+        "message": "hello sir, otp nahi aa raha login ke liye asap",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M007",
+        "received_at": "2026-11-11 10:57",
+        "message": "sir mat bhejo message baar baar asap",
+        "intent": "stop_messages",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M008",
+        "received_at": "2026-11-12 21:47",
+        "message": "sir student discount milega?",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M009",
+        "received_at": "2026-11-22 14:48",
+        "message": "Bhai please stop sending messages thanks",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M010",
+        "received_at": "2026-11-27 15:27",
+        "message": "sir paisa kat gaya but course nahi khula asap",
+        "intent": "payment_failed",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M011",
+        "received_at": "2026-11-15 16:33",
+        "message": "Hi, OTP nahi aa raha login ke liye !!",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M012",
+        "received_at": "2026-11-23 17:06",
+        "message": "Bhai refund process kya hai? 3 din pehle liya tha ?",
+        "intent": "refund_request",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M013",
+        "received_at": "2026-11-10 17:25",
+        "message": "my certificate pdf never came after the final test pls",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M014",
+        "received_at": "2026-11-16 15:23",
+        "message": "OTP nahi aa raha login ke liye !!",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M015",
+        "received_at": "2026-11-20 08:40",
+        "message": "Please help. unsubscribe me pls",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M016",
+        "received_at": "2026-11-08 10:35",
+        "message": "Pls reply Please cancel my order and return my money !!",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M017",
+        "received_at": "2026-11-25 20:28",
+        "message": "Transaction failed twice, amount gone. help !!",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M018",
+        "received_at": "2026-11-06 22:59",
+        "message": "payment failed but money debited from my account",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M019",
+        "received_at": "2026-11-16 14:36",
+        "message": "Hello sir, app me login karte hi logout ho jata hai thanks",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M020",
+        "received_at": "2026-11-04 15:49",
+        "message": "Urgent!! is there any discount code",
+        "intent": "price_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M021",
+        "received_at": "2026-11-03 08:11",
+        "message": "sir Data Analytics course itna mehenga kyun hai? asap",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M022",
+        "received_at": "2026-11-15 13:20",
+        "message": "after certificate will companies call me ?",
+        "intent": "job_guarantee_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M023",
+        "received_at": "2026-11-03 09:28",
+        "message": "Hi, refund chahiye please, galti se buy ho gaya ?",
+        "intent": "refund_request",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M024",
+        "received_at": "2026-11-04 20:14",
+        "message": "Hi, EMI option hai kya 1499 wale course pe asap",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M025",
+        "received_at": "2026-11-18 10:51",
+        "message": "Hi, is there any discount code pls",
+        "intent": "price_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M026",
+        "received_at": "2026-11-08 18:35",
+        "message": "my certificate pdf never came after the final test pls",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M027",
+        "received_at": "2026-11-13 11:14",
+        "message": "student discount milega? !!",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M028",
+        "received_at": "2026-11-15 16:41",
+        "message": "hello sir, stop",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M029",
+        "received_at": "2026-11-19 20:31",
+        "message": "sir please stop sending messages !!",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M030",
+        "received_at": "2026-11-06 09:57",
+        "message": "transaction failed twice, amount gone. help asap",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M031",
+        "received_at": "2026-11-16 09:23",
+        "message": "sir where do i find my purchased course pls",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M032",
+        "received_at": "2026-11-21 10:10",
+        "message": "Please help. OTP nahi aa raha login ke liye",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M033",
+        "received_at": "2026-11-08 13:08",
+        "message": "Bhai internship dilwaoge kya course ke baad",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M034",
+        "received_at": "2026-11-28 08:14",
+        "message": "hi, price kya hai spoken english ka thanks",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M035",
+        "received_at": "2026-11-03 22:00",
+        "message": "Hi, is there any discount code asap",
+        "intent": "price_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M036",
+        "received_at": "2026-11-21 21:31",
+        "message": "Bhai price kya hai spoken english ka",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M037",
+        "received_at": "2026-11-16 19:22",
+        "message": "OTP nahi aa raha login ke liye thanks",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M038",
+        "received_at": "2026-11-25 10:21",
+        "message": "hi, where is my certificate? finished all modules ?",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M039",
+        "received_at": "2026-11-04 20:10",
+        "message": "sir cannot login, says user not found",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M040",
+        "received_at": "2026-11-18 12:24",
+        "message": "Pls reply Please cancel my order and return my money pls",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M041",
+        "received_at": "2026-11-23 16:23",
+        "message": "Urgent!! forgot password, no reset email ?",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M042",
+        "received_at": "2026-11-03 20:42",
+        "message": "Hi, videos are not loading !!",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M043",
+        "received_at": "2026-11-24 10:15",
+        "message": "hi, stop pls",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M044",
+        "received_at": "2026-11-14 22:46",
+        "message": "Urgent!! STOP ?",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M045",
+        "received_at": "2026-11-22 20:13",
+        "message": "sir cannot login, says user not found !!",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M046",
+        "received_at": "2026-11-02 15:31",
+        "message": "Hi, 100% job guarantee hai na?",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M047",
+        "received_at": "2026-11-20 12:08",
+        "message": "Hi, student discount milega? pls",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M048",
+        "received_at": "2026-11-01 21:18",
+        "message": "refund process kya hai? 3 din pehle liya tha",
+        "intent": "refund_request",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M049",
+        "received_at": "2026-11-23 08:06",
+        "message": "Urgent!! certificate download link not working",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M050",
+        "received_at": "2026-11-23 09:30",
+        "message": "Please help. after certificate will companies call me",
+        "intent": "job_guarantee_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M051",
+        "received_at": "2026-11-15 16:58",
+        "message": "Please help. please stop sending messages",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M052",
+        "received_at": "2026-11-25 22:18",
+        "message": "Please help. Login loop on my phone, please fix",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M053",
+        "received_at": "2026-11-18 14:04",
+        "message": "Pls reply payment failed but money debited from my account thanks",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M054",
+        "received_at": "2026-11-09 19:23",
+        "message": "Hello sir, Please cancel my order and return my money",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M055",
+        "received_at": "2026-11-10 08:30",
+        "message": "Hi, payment failed but money debited from my account asap",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M056",
+        "received_at": "2026-11-15 17:53",
+        "message": "bhai do you give placement guarantee thanks",
+        "intent": "job_guarantee_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M057",
+        "received_at": "2026-11-09 20:36",
+        "message": "Hi, Where is my certificate? finished all modules !!",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M058",
+        "received_at": "2026-11-02 18:56",
+        "message": "remove my number pls",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M059",
+        "received_at": "2026-11-15 15:53",
+        "message": "refund chahiye please, galti se buy ho gaya asap",
+        "intent": "refund_request",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M060",
+        "received_at": "2026-11-09 09:17",
+        "message": "Pls reply refund chahiye please, galti se buy ho gaya pls",
+        "intent": "refund_request",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M061",
+        "received_at": "2026-11-11 22:22",
+        "message": "Hello sir, module 3 locked even after payment? thanks",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M062",
+        "received_at": "2026-11-15 09:33",
+        "message": "bhai emi option hai kya 1499 wale course pe pls",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M063",
+        "received_at": "2026-11-02 14:54",
+        "message": "Please help. certificate download link not working",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M064",
+        "received_at": "2026-11-04 17:59",
+        "message": "Hello sir, remove my number !!",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M065",
+        "received_at": "2026-11-25 16:48",
+        "message": "price kya hai spoken english ka",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M066",
+        "received_at": "2026-11-03 08:11",
+        "message": "Pls reply do you give placement guarantee thanks",
+        "intent": "job_guarantee_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M067",
+        "received_at": "2026-11-24 21:30",
+        "message": "Bhai internship dilwaoge kya course ke baad !!",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M068",
+        "received_at": "2026-11-20 12:02",
+        "message": "urgent!! refund chahiye please, galti se buy ho gaya !!",
+        "intent": "refund_request",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M069",
+        "received_at": "2026-11-19 15:41",
+        "message": "Hello sir, student discount milega? pls",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M070",
+        "received_at": "2026-11-22 10:51",
+        "message": "hello sir, remove my number",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M071",
+        "received_at": "2026-11-28 16:03",
+        "message": "Transaction failed twice, amount gone. help",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M072",
+        "received_at": "2026-11-19 14:58",
+        "message": "Please help. student discount milega? pls",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M073",
+        "received_at": "2026-11-19 12:13",
+        "message": "sir Login loop on my phone, please fix",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M074",
+        "received_at": "2026-11-12 11:01",
+        "message": "Hello sir, STOP asap",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M075",
+        "received_at": "2026-11-09 12:26",
+        "message": "Urgent!! is there any discount code !!",
+        "intent": "price_question",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M076",
+        "received_at": "2026-11-04 09:59",
+        "message": "Pls reply Test pass kiya, certificate kab milega?",
+        "intent": "certificate_not_received",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M077",
+        "received_at": "2026-11-25 21:16",
+        "message": "Hello sir, is there any discount code",
+        "intent": "price_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M078",
+        "received_at": "2026-11-28 15:18",
+        "message": "Hello sir, OTP nahi aa raha login ke liye asap",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M079",
+        "received_at": "2026-11-21 15:29",
+        "message": "Please help. mat bhejo message baar baar",
+        "intent": "stop_messages",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M080",
+        "received_at": "2026-11-21 15:30",
+        "message": "Please help. UPI se pay kiya, amount deducted, access nahi mila asap",
+        "intent": "payment_failed",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M081",
+        "received_at": "2026-11-27 12:38",
+        "message": "bhai stop pls",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M082",
+        "received_at": "2026-11-25 19:04",
+        "message": "Hi, course ke baad job milegi kya? asap",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M083",
+        "received_at": "2026-11-21 21:53",
+        "message": "remove my number !!",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M084",
+        "received_at": "2026-11-02 16:08",
+        "message": "Please help. certificate download link not working",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M085",
+        "received_at": "2026-11-21 20:28",
+        "message": "Bhai I paid 249 but it shows payment pending !!",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M086",
+        "received_at": "2026-11-23 16:12",
+        "message": "Urgent!! my certificate pdf never came after the final test ?",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M087",
+        "received_at": "2026-11-27 13:18",
+        "message": "Hello sir, Data Analytics course itna mehenga kyun hai? pls",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M088",
+        "received_at": "2026-11-23 23:53",
+        "message": "Bhai price kya hai spoken english ka pls",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M089",
+        "received_at": "2026-11-03 09:31",
+        "message": "Pls reply module 3 locked even after payment? asap",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M090",
+        "received_at": "2026-11-15 14:43",
+        "message": "Bhai Login loop on my phone, please fix thanks",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M091",
+        "received_at": "2026-11-11 17:29",
+        "message": "Hi, module 3 locked even after payment? pls",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M092",
+        "received_at": "2026-11-01 23:51",
+        "message": "Urgent!! 100% job guarantee hai na? thanks",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M093",
+        "received_at": "2026-11-03 14:13",
+        "message": "Urgent!! Where is my certificate? finished all modules ?",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M094",
+        "received_at": "2026-11-21 23:29",
+        "message": "Bhai mat bhejo message baar baar !!",
+        "intent": "stop_messages",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M095",
+        "received_at": "2026-11-17 16:06",
+        "message": "sir course khul nahi raha app me pls",
+        "intent": "course_access",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M096",
+        "received_at": "2026-11-13 14:36",
+        "message": "Bhai unsubscribe me",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M097",
+        "received_at": "2026-11-12 11:54",
+        "message": "Please help. bought by mistake yesterday, need refund ?",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M098",
+        "received_at": "2026-11-26 17:37",
+        "message": "Hello sir, bought by mistake yesterday, need refund",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M099",
+        "received_at": "2026-11-12 17:47",
+        "message": "Hi, Where is my certificate? finished all modules asap",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M100",
+        "received_at": "2026-11-22 11:05",
+        "message": "sir login loop on my phone, please fix asap",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M101",
+        "received_at": "2026-11-08 23:40",
+        "message": "Hi, unsubscribe me",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M102",
+        "received_at": "2026-11-24 19:37",
+        "message": "Pls reply student discount milega? ?",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M103",
+        "received_at": "2026-11-14 16:11",
+        "message": "Urgent!! completed course but certificate nahi aaya pls",
+        "intent": "certificate_not_received",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M104",
+        "received_at": "2026-11-27 18:18",
+        "message": "Hello sir, Test pass kiya, certificate kab milega?",
+        "intent": "certificate_not_received",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M105",
+        "received_at": "2026-11-06 20:34",
+        "message": "Bhai remove my number asap",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M106",
+        "received_at": "2026-11-09 20:47",
+        "message": "hi, otp nahi aa raha login ke liye !!",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M107",
+        "received_at": "2026-11-08 20:17",
+        "message": "Bhai bought by mistake yesterday, need refund pls",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M108",
+        "received_at": "2026-11-28 15:33",
+        "message": "pls reply data analytics course itna mehenga kyun hai? !!",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M109",
+        "received_at": "2026-11-07 14:33",
+        "message": "Hello sir, my certificate pdf never came after the final test asap",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M110",
+        "received_at": "2026-11-23 16:48",
+        "message": "Bhai please stop sending messages ?",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M111",
+        "received_at": "2026-11-12 14:42",
+        "message": "certificate download link not working asap",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M112",
+        "received_at": "2026-11-22 14:49",
+        "message": "Urgent!! bought by mistake yesterday, need refund asap",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M113",
+        "received_at": "2026-11-03 09:30",
+        "message": "Bhai module 3 locked even after payment? !!",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M114",
+        "received_at": "2026-11-11 19:25",
+        "message": "Please help. I want refund, course not useful thanks",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M115",
+        "received_at": "2026-11-28 16:34",
+        "message": "after certificate will companies call me pls",
+        "intent": "job_guarantee_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M116",
+        "received_at": "2026-11-07 23:53",
+        "message": "Hi, Please cancel my order and return my money ?",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M117",
+        "received_at": "2026-11-04 14:32",
+        "message": "Hello sir, I paid 249 but it shows payment pending ?",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M118",
+        "received_at": "2026-11-23 23:04",
+        "message": "my certificate pdf never came after the final test asap",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M119",
+        "received_at": "2026-11-25 11:06",
+        "message": "please help. bought by mistake yesterday, need refund ?",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M120",
+        "received_at": "2026-11-08 12:43",
+        "message": "sir test pass kiya, certificate kab milega? !!",
+        "intent": "certificate_not_received",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M121",
+        "received_at": "2026-11-12 14:08",
+        "message": "Please help. Please cancel my order and return my money !!",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M122",
+        "received_at": "2026-11-12 17:59",
+        "message": "Please help. completed course but certificate nahi aaya pls",
+        "intent": "certificate_not_received",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M123",
+        "received_at": "2026-11-25 10:42",
+        "message": "after certificate will companies call me",
+        "intent": "job_guarantee_question",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M124",
+        "received_at": "2026-11-04 23:39",
+        "message": "Urgent!! price kya hai spoken english ka",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M125",
+        "received_at": "2026-11-11 17:49",
+        "message": "hi, completed course but certificate nahi aaya thanks",
+        "intent": "certificate_not_received",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M126",
+        "received_at": "2026-11-12 19:49",
+        "message": "Hello sir, Please cancel my order and return my money",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M127",
+        "received_at": "2026-11-09 21:18",
+        "message": "bought by mistake yesterday, need refund !!",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M128",
+        "received_at": "2026-11-19 18:58",
+        "message": "sir certificate download link not working",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M129",
+        "received_at": "2026-11-25 15:34",
+        "message": "Hi, price kya hai spoken english ka ?",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M130",
+        "received_at": "2026-11-06 10:09",
+        "message": "Pls reply refund process kya hai? 3 din pehle liya tha pls",
+        "intent": "refund_request",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M131",
+        "received_at": "2026-11-26 12:57",
+        "message": "Bhai do you give placement guarantee ?",
+        "intent": "job_guarantee_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M132",
+        "received_at": "2026-11-15 14:21",
+        "message": "Data Analytics course itna mehenga kyun hai?",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M133",
+        "received_at": "2026-11-13 10:20",
+        "message": "Hi, payment failed but money debited from my account ?",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M134",
+        "received_at": "2026-11-23 11:37",
+        "message": "Urgent!! price kya hai spoken english ka ?",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M135",
+        "received_at": "2026-11-08 18:06",
+        "message": "Hi, Data Analytics course itna mehenga kyun hai? ?",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M136",
+        "received_at": "2026-11-03 11:03",
+        "message": "Pls reply remove my number ?",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M137",
+        "received_at": "2026-11-01 20:19",
+        "message": "Hi, UPI se pay kiya, amount deducted, access nahi mila !!",
+        "intent": "payment_failed",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M138",
+        "received_at": "2026-11-21 11:02",
+        "message": "Data Analytics course itna mehenga kyun hai? thanks",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M139",
+        "received_at": "2026-11-22 19:28",
+        "message": "Data Analytics course itna mehenga kyun hai? thanks",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M140",
+        "received_at": "2026-11-17 15:44",
+        "message": "hello sir, refund process kya hai? 3 din pehle liya tha",
+        "intent": "refund_request",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M141",
+        "received_at": "2026-11-14 13:10",
+        "message": "Pls reply forgot password, no reset email ?",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M142",
+        "received_at": "2026-11-06 22:02",
+        "message": "Urgent!! OTP nahi aa raha login ke liye ?",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M143",
+        "received_at": "2026-11-05 22:14",
+        "message": "Pls reply price kya hai spoken english ka thanks",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M144",
+        "received_at": "2026-11-25 10:18",
+        "message": "Pls reply audio missing in lesson 4",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M145",
+        "received_at": "2026-11-21 09:14",
+        "message": "Pls reply STOP pls",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M146",
+        "received_at": "2026-11-08 09:41",
+        "message": "Hi, internship dilwaoge kya course ke baad",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M147",
+        "received_at": "2026-11-13 19:36",
+        "message": "module 3 locked even after payment? asap",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M148",
+        "received_at": "2026-11-19 17:07",
+        "message": "Pls reply price kya hai spoken english ka ?",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M149",
+        "received_at": "2026-11-22 09:29",
+        "message": "OTP nahi aa raha login ke liye !!",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M150",
+        "received_at": "2026-11-28 09:42",
+        "message": "sir course khul nahi raha app me",
+        "intent": "course_access",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M151",
+        "received_at": "2026-11-27 22:53",
+        "message": "mat bhejo message baar baar ?",
+        "intent": "stop_messages",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M152",
+        "received_at": "2026-11-08 10:14",
+        "message": "paisa kat gaya but course nahi khula thanks",
+        "intent": "payment_failed",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M153",
+        "received_at": "2026-11-14 17:46",
+        "message": "Bhai course khul nahi raha app me",
+        "intent": "course_access",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M154",
+        "received_at": "2026-11-13 14:20",
+        "message": "hello sir, price kya hai spoken english ka ?",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M155",
+        "received_at": "2026-11-23 20:28",
+        "message": "Urgent!! student discount milega? thanks",
+        "intent": "price_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M156",
+        "received_at": "2026-11-06 20:26",
+        "message": "Hi, Where is my certificate? finished all modules asap",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M157",
+        "received_at": "2026-11-03 22:06",
+        "message": "Pls reply payment failed but money debited from my account asap",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M158",
+        "received_at": "2026-11-04 10:19",
+        "message": "pls reply mat bhejo message baar baar ?",
+        "intent": "stop_messages",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M159",
+        "received_at": "2026-11-12 22:22",
+        "message": "Urgent!! course ke baad job milegi kya? thanks",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M160",
+        "received_at": "2026-11-17 18:59",
+        "message": "Bhai paisa kat gaya but course nahi khula",
+        "intent": "payment_failed",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M161",
+        "received_at": "2026-11-24 08:44",
+        "message": "Urgent!! Please cancel my order and return my money",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M162",
+        "received_at": "2026-11-24 22:17",
+        "message": "Urgent!! refund chahiye please, galti se buy ho gaya thanks",
+        "intent": "refund_request",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M163",
+        "received_at": "2026-11-01 19:35",
+        "message": "sir course ke baad job milegi kya?",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M164",
+        "received_at": "2026-11-07 15:14",
+        "message": "Hi, cannot login, says user not found ?",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M165",
+        "received_at": "2026-11-16 21:18",
+        "message": "Please help. cannot login, says user not found pls",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M166",
+        "received_at": "2026-11-04 12:41",
+        "message": "Please help. payment failed but money debited from my account ?",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M167",
+        "received_at": "2026-11-12 18:09",
+        "message": "Bhai bought by mistake yesterday, need refund ?",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M168",
+        "received_at": "2026-11-22 22:52",
+        "message": "internship dilwaoge kya course ke baad !!",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M169",
+        "received_at": "2026-11-12 21:19",
+        "message": "Please help. my certificate pdf never came after the final test pls",
+        "intent": "certificate_not_received",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M170",
+        "received_at": "2026-11-08 23:18",
+        "message": "I want refund, course not useful ?",
+        "intent": "refund_request",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M171",
+        "received_at": "2026-11-14 13:41",
+        "message": "Please help. forgot password, no reset email ?",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M172",
+        "received_at": "2026-11-09 22:21",
+        "message": "Please help. please stop sending messages ?",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M173",
+        "received_at": "2026-11-26 18:10",
+        "message": "please help. forgot password, no reset email thanks",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M174",
+        "received_at": "2026-11-27 09:43",
+        "message": "Bhai UPI se pay kiya, amount deducted, access nahi mila thanks",
+        "intent": "payment_failed",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M175",
+        "received_at": "2026-11-06 21:09",
+        "message": "Pls reply cannot login, says user not found",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M176",
+        "received_at": "2026-11-07 11:06",
+        "message": "Hello sir, internship dilwaoge kya course ke baad thanks",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M177",
+        "received_at": "2026-11-24 22:40",
+        "message": "module 3 locked even after payment?",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M178",
+        "received_at": "2026-11-26 13:39",
+        "message": "mat bhejo message baar baar",
+        "intent": "stop_messages",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M179",
+        "received_at": "2026-11-11 21:05",
+        "message": "STOP !!",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M180",
+        "received_at": "2026-11-12 11:58",
+        "message": "Hello sir, STOP thanks",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M181",
+        "received_at": "2026-11-26 23:14",
+        "message": "Hello sir, mat bhejo message baar baar",
+        "intent": "stop_messages",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M182",
+        "received_at": "2026-11-04 18:04",
+        "message": "Bhai do you give placement guarantee",
+        "intent": "job_guarantee_question",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M183",
+        "received_at": "2026-11-17 16:58",
+        "message": "hello sir, 100% job guarantee hai na? asap",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M184",
+        "received_at": "2026-11-02 15:45",
+        "message": "internship dilwaoge kya course ke baad !!",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M185",
+        "received_at": "2026-11-11 18:34",
+        "message": "course khul nahi raha app me thanks",
+        "intent": "course_access",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M186",
+        "received_at": "2026-11-16 11:12",
+        "message": "Please help. cannot login, says user not found pls",
+        "intent": "login_issue",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M187",
+        "received_at": "2026-11-08 16:13",
+        "message": "Hello sir, refund chahiye please, galti se buy ho gaya asap",
+        "intent": "refund_request",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M188",
+        "received_at": "2026-11-22 19:43",
+        "message": "Bhai app me login karte hi logout ho jata hai !!",
+        "intent": "login_issue",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M189",
+        "received_at": "2026-11-19 12:48",
+        "message": "Hello sir, audio missing in lesson 4 !!",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M190",
+        "received_at": "2026-11-11 16:53",
+        "message": "Please help. where do I find my purchased course pls",
+        "intent": "course_access",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M191",
+        "received_at": "2026-11-03 23:55",
+        "message": "course ke baad job milegi kya? thanks",
+        "intent": "job_guarantee_question",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M192",
+        "received_at": "2026-11-19 21:51",
+        "message": "Bhai course khul nahi raha app me asap",
+        "intent": "course_access",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M193",
+        "received_at": "2026-11-03 22:18",
+        "message": "mat bhejo message baar baar",
+        "intent": "stop_messages",
+        "language": "hinglish",
+        "from_cache": true
+      },
+      {
+        "message_id": "M194",
+        "received_at": "2026-11-11 22:55",
+        "message": "sir STOP asap",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M195",
+        "received_at": "2026-11-08 19:10",
+        "message": "I paid 249 but it shows payment pending",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M196",
+        "received_at": "2026-11-25 15:21",
+        "message": "Test pass kiya, certificate kab milega? ?",
+        "intent": "certificate_not_received",
+        "language": "hinglish",
+        "from_cache": false
+      },
+      {
+        "message_id": "M197",
+        "received_at": "2026-11-17 23:21",
+        "message": "Please help. is there any discount code asap",
+        "intent": "price_question",
+        "language": "english",
+        "from_cache": false
+      },
+      {
+        "message_id": "M198",
+        "received_at": "2026-11-13 14:15",
+        "message": "payment failed but money debited from my account",
+        "intent": "payment_failed",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M199",
+        "received_at": "2026-11-13 15:01",
+        "message": "Bhai unsubscribe me ?",
+        "intent": "stop_messages",
+        "language": "english",
+        "from_cache": true
+      },
+      {
+        "message_id": "M200",
+        "received_at": "2026-11-17 18:00",
+        "message": "hello sir, after certificate will companies call me ?",
+        "intent": "job_guarantee_question",
+        "language": "english",
+        "from_cache": false
+      }
+    ],
+    "drafts": [
+      {
+        "message_id": "M010",
+        "intent": "payment_failed",
+        "customer_message": "sir paisa kat gaya but course nahi khula asap",
+        "draft_reply": "Apologies for the issue. Debited paisa auto-reverses in 5-7 working days. Please share your UPI transaction ID. Thanks.",
+        "attempts": 1,
+        "guardrail": {
+          "passed": true,
+          "word_count": 18,
+          "expected_language": "hinglish",
+          "detected_language": "hinglish",
+          "violations": []
+        }
+      },
+      {
+        "message_id": "M018",
+        "intent": "payment_failed",
+        "customer_message": "payment failed but money debited from my account",
+        "draft_reply": "Your payment failed, but the money will auto-reverse within 5-7 working days. Please share your UPI transaction ID for further assistance.",
+        "attempts": 1,
+        "guardrail": {
+          "passed": true,
+          "word_count": 21,
+          "expected_language": "english",
+          "detected_language": "english",
+          "violations": []
+        }
+      },
+      {
+        "message_id": "M012",
+        "intent": "refund_request",
+        "customer_message": "Bhai refund process kya hai? 3 din pehle liya tha ?",
+        "draft_reply": "Agar course ka 30% se kam dekha hai, toh 7 din pehle refund milega. Aur agar zyada dekha hai, toh course switch offer hai.",
+        "attempts": 1,
+        "guardrail": {
+          "passed": true,
+          "word_count": 24,
+          "expected_language": "hinglish",
+          "detected_language": "hinglish",
+          "violations": []
+        }
+      },
+      {
+        "message_id": "M005",
+        "intent": "certificate_not_received",
+        "customer_message": "Urgent!! Test pass kiya, certificate kab milega? thanks",
+        "draft_reply": "Aapka certificate 24 ghante mein aa jayega. Naam correction ke liye 48 ghante lagte hain. Thanks!",
+        "attempts": 1,
+        "guardrail": {
+          "passed": true,
+          "word_count": 16,
+          "expected_language": "hinglish",
+          "detected_language": "hinglish",
+          "violations": []
+        }
+      },
+      {
+        "message_id": "M006",
+        "intent": "login_issue",
+        "customer_message": "hello sir, otp nahi aa raha login ke liye asap",
+        "draft_reply": "Hello, aap 1-2 minutes wait karke phir se try karein. Network ya DND check karein. Registered number/email verify karein aur app restart karein.",
+        "attempts": 1,
+        "guardrail": {
+          "passed": true,
+          "word_count": 23,
+          "expected_language": "hinglish",
+          "detected_language": "hinglish",
+          "violations": []
+        }
+      },
+      {
+        "message_id": "M061",
+        "intent": "course_access",
+        "customer_message": "Hello sir, module 3 locked even after payment? thanks",
+        "draft_reply": "Hello, we're sorry for the trouble. Please wait 24 hours for modules to unlock. If still locked, check your email for a confirmation or contact support.",
+        "attempts": 1,
+        "guardrail": {
+          "passed": true,
+          "word_count": 26,
+          "expected_language": "english",
+          "detected_language": "english",
+          "violations": []
+        }
+      },
+      {
+        "message_id": "M021",
+        "intent": "price_question",
+        "customer_message": "sir Data Analytics course itna mehenga kyun hai? asap",
+        "draft_reply": "Sir, Data Analytics course Rs 249 per course aur Data Analytics Pro Rs 1,499 hai. No discount codes right now, EMI not available.",
+        "attempts": 1,
+        "guardrail": {
+          "passed": true,
+          "word_count": 23,
+          "expected_language": "hinglish",
+          "detected_language": "hinglish",
+          "violations": []
+        }
+      },
+      {
+        "message_id": "M025",
+        "intent": "price_question",
+        "customer_message": "Hi, is there any discount code pls",
+        "draft_reply": "Hi, our courses are priced at Rs 249 each, and Data Analytics Pro is Rs 1,499. Currently, we don't have any discount codes. EMI is not available.",
+        "attempts": 1,
+        "guardrail": {
+          "passed": true,
+          "word_count": 27,
+          "expected_language": "english",
+          "detected_language": "english",
+          "violations": []
+        }
+      },
+      {
+        "message_id": "M022",
+        "intent": "job_guarantee_question",
+        "customer_message": "after certificate will companies call me ?",
+        "draft_reply": "Our course provides skills, a certificate, and practice. We can't promise a job, placement, or internship.",
+        "attempts": 1,
+        "guardrail": {
+          "passed": true,
+          "word_count": 16,
+          "expected_language": "english",
+          "detected_language": "english",
+          "violations": []
+        }
+      },
+      {
+        "message_id": "M004",
+        "intent": "stop_messages",
+        "customer_message": "Please help. mat bhejo message baar baar",
+        "draft_reply": "Aapko messages se unsubscribe kar diya gaya hai.",
+        "attempts": 1,
+        "guardrail": {
+          "passed": true,
+          "word_count": 8,
+          "expected_language": "hinglish",
+          "detected_language": "hinglish",
+          "violations": []
+        }
+      }
+    ],
+    "usages": [
+      {
+        "stage": "classify_batch",
+        "items_processed": 25,
+        "input_tokens": 1533,
+        "output_tokens": 391,
+        "latency_ms": 1395.88
+      },
+      {
+        "stage": "classify_batch",
+        "items_processed": 25,
+        "input_tokens": 1476,
+        "output_tokens": 345,
+        "latency_ms": 1285.46
+      },
+      {
+        "stage": "classify_repair",
+        "items_processed": 1,
+        "input_tokens": 864,
+        "output_tokens": 20,
+        "latency_ms": 761.69
+      },
+      {
+        "stage": "classify_repair",
+        "items_processed": 1,
+        "input_tokens": 869,
+        "output_tokens": 22,
+        "latency_ms": 693.21
+      },
+      {
+        "stage": "classify_repair",
+        "items_processed": 1,
+        "input_tokens": 866,
+        "output_tokens": 20,
+        "latency_ms": 740.09
+      },
+      {
+        "stage": "classify_batch",
+        "items_processed": 25,
+        "input_tokens": 1507,
+        "output_tokens": 394,
+        "latency_ms": 1515.45
+      },
+      {
+        "stage": "classify_batch",
+        "items_processed": 25,
+        "input_tokens": 1516,
+        "output_tokens": 399,
+        "latency_ms": 1438.57
+      },
+      {
+        "stage": "classify_batch",
+        "items_processed": 25,
+        "input_tokens": 1535,
+        "output_tokens": 401,
+        "latency_ms": 1469.88
+      },
+      {
+        "stage": "classify_batch",
+        "items_processed": 25,
+        "input_tokens": 1537,
+        "output_tokens": 393,
+        "latency_ms": 1720.07
+      },
+      {
+        "stage": "classify_batch",
+        "items_processed": 23,
+        "input_tokens": 1459,
+        "output_tokens": 362,
+        "latency_ms": 1457.49
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 735,
+        "output_tokens": 40,
+        "latency_ms": 2058.0
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 729,
+        "output_tokens": 38,
+        "latency_ms": 961.2
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 711,
+        "output_tokens": 50,
+        "latency_ms": 988.45
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 700,
+        "output_tokens": 43,
+        "latency_ms": 1106.42
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 697,
+        "output_tokens": 49,
+        "latency_ms": 1491.24
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 690,
+        "output_tokens": 43,
+        "latency_ms": 954.32
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 708,
+        "output_tokens": 44,
+        "latency_ms": 884.74
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 699,
+        "output_tokens": 51,
+        "latency_ms": 970.65
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 689,
+        "output_tokens": 32,
+        "latency_ms": 922.81
+      }
+    ],
+    "cost_report": {
+      "model_id": "us.amazon.nova-micro-v1:0",
+      "draft_model_id": "us.amazon.nova-lite-v1:0",
+      "usd_to_inr": 85.0,
+      "input_price_per_1m_usd": 0.035,
+      "output_price_per_1m_usd": 0.14,
+      "draft_input_price_per_1m_usd": 0.06,
+      "draft_output_price_per_1m_usd": 0.24,
+      "dataset_messages": 200,
+      "unique_messages_sent": 173,
+      "cache_hits": 27,
+      "classification": {
+        "calls": 10,
+        "input_tokens": 13162,
+        "output_tokens": 2747,
+        "cost_usd": 0.00084525,
+        "cost_inr": 0.071846
+      },
+      "drafting": {
+        "calls": 9,
+        "input_tokens": 6358,
+        "output_tokens": 390,
+        "cost_usd": 0.00047508,
+        "cost_inr": 0.040382
+      },
+      "total": {
+        "calls": 19,
+        "input_tokens": 19520,
+        "output_tokens": 3137,
+        "cost_usd": 0.00132033,
+        "cost_inr": 0.112228
+      },
+      "classification_per_1000_usd": 0.00422625,
+      "classification_per_1000_inr": 0.359231,
+      "projected_naive_1by1_classify_per_1000_usd": 0.03545546,
+      "projected_naive_1by1_classify_per_1000_inr": 3.013714,
+      "projected_full_classify_plus_draft_per_1000_usd": 0.05701292,
+      "projected_full_classify_plus_draft_per_1000_inr": 4.846098
+    },
+    "intent_counts": {
+      "certificate_not_received": 24,
+      "course_access": 16,
+      "job_guarantee_question": 23,
+      "login_issue": 25,
+      "payment_failed": 19,
+      "price_question": 34,
+      "refund_request": 26,
+      "stop_messages": 33
+    },
+    "repair_calls": 3
+  }
+}
