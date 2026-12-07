@@ -264,3 +264,12 @@ def test_guard_blocks_payment_failed_denial_and_hinglish_typos(config: PolicyCon
     )
     assert not typo_brand.passed
     assert any(v.rule == "global_banned_phrase" for v in typo_brand.violations)
+
+    wrong_refund_tense = validate_reply(
+        intent=Intent.REFUND_REQUEST,
+        customer_message="Bhai refund process kya hai? 3 din pehle liya tha ?",
+        reply="Agar 30% se kam dekha hai toh 7 din pehle refund milega, varna course switch le sakte ho.",
+        config=config,
+    )
+    assert not wrong_refund_tense.passed
+    assert any(v.rule == "intent_banned_phrase" for v in wrong_refund_tense.violations)

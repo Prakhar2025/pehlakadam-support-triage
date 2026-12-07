@@ -9,7 +9,7 @@ Automation** task.
 - **Classification coverage:** `200 / 200` messages verified with `0` normalized core-text
   cluster inconsistencies (`out/pehlakadam_results.csv`, `out/eval_report.md`).
 - **Draft compliance:** `10 / 10` policy-verified replies (covering all 8 intents + Hinglish/English
-  parity) passed deterministic guardrails on **attempt 1** (`0` draft repairs).
+  parity) passed deterministic guardrails (`9` on attempt 1, `1` auto-repaired on attempt 2).
 - **Tiered model architecture:**
   - Classification: AWS Bedrock `us.amazon.nova-micro-v1:0` (`$0.035 / 1M` in, `$0.14 / 1M` out)
   - Drafting: AWS Bedrock `us.amazon.nova-lite-v1:0` (`$0.06 / 1M` in, `$0.24 / 1M` out)
@@ -19,9 +19,9 @@ Automation** task.
 | Mode (per 1,000 messages) | API Calls (per 200) | Measured USD / 1k | INR / 1k (`FX=92.73`) | Savings vs 1-by-1 |
 |---|---:|---:|---:|---:|
 | **Batched 25/call + Dedup Cache** | 9 (`7` batch + `2` repair) | **`$0.004071`** | **`Rs 0.3775`** | **88.5% lower** |
-| Batched 25/call (no cache) | 11 (`8` batch + `3` repair) | `$0.004799` | `Rs 0.4450` | 86.5% lower |
+| Batched 25/call (no cache) | 10 (`8` batch + `2` repair) | `$0.004644` | `Rs 0.4307` | 86.9% lower |
 | Naive 1-by-1 baseline (projected) | 200 | `$0.035463` | `Rs 3.2885` | baseline |
-| Full pipeline (classify + auto-draft all 1k) | - | `$0.057231` | `Rs 5.3070` | - |
+| Full pipeline (classify + auto-draft all 1k) | - | `$0.069144` | `Rs 6.4117` | - |
 
 > Full methodology, failure log, and every measured figure are in [docs/03-EVAL-AND-COST.md](docs/03-EVAL-AND-COST.md)
 > and [out/eval_report.md](out/eval_report.md). Genuine bugs caught and fixes are logged in

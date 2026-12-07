@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T14:11:59.704306+00:00",
+  "generated_at_utc": "2026-12-07T15:00:45.165252+00:00",
   "cluster_inconsistencies": [],
   "result": {
     "provider": "bedrock",
@@ -1615,7 +1615,7 @@
         "message_id": "M010",
         "intent": "payment_failed",
         "customer_message": "sir paisa kat gaya but course nahi khula asap",
-        "draft_reply": "Apologies for the issue. Debited paisa auto-reverses in 5-7 working days. Please share your UPI transaction ID. Thanks.",
+        "draft_reply": "Apologies for the inconvenience. Debited paisa auto-reverses in 5-7 working days. Kindly share your exact UPI transaction ID.",
         "attempts": 1,
         "guardrail": {
           "passed": true,
@@ -1629,11 +1629,11 @@
         "message_id": "M018",
         "intent": "payment_failed",
         "customer_message": "payment failed but money debited from my account",
-        "draft_reply": "Your payment failed, but the money will auto-reverse within 5-7 working days. Please share your UPI transaction ID for further assistance.",
+        "draft_reply": "We're sorry for the payment failure. The debited amount will auto-reverse within 5-7 working days. Please provide your UPI transaction ID for further assistance.",
         "attempts": 1,
         "guardrail": {
           "passed": true,
-          "word_count": 21,
+          "word_count": 24,
           "expected_language": "english",
           "detected_language": "english",
           "violations": []
@@ -1643,11 +1643,11 @@
         "message_id": "M012",
         "intent": "refund_request",
         "customer_message": "Bhai refund process kya hai? 3 din pehle liya tha ?",
-        "draft_reply": "Agar course ka 30% se kam dekha hai, toh 7 din pehle refund milega. Aur agar zyada dekha hai, toh course switch offer karte hain.",
+        "draft_reply": "Purchase ke 7 din ke andar refund milta hai agar 30% se kam course dekha hai. Aur bhi koi course switch karna chahte ho toh bata sakte ho.",
         "attempts": 1,
         "guardrail": {
           "passed": true,
-          "word_count": 25,
+          "word_count": 28,
           "expected_language": "hinglish",
           "detected_language": "hinglish",
           "violations": []
@@ -1657,7 +1657,21 @@
         "message_id": "M005",
         "intent": "certificate_not_received",
         "customer_message": "Urgent!! Test pass kiya, certificate kab milega? thanks",
-        "draft_reply": "Aapka certificate 24 ghante mein aapke test pass hone ke baad aa jayega. Naam ko sahi karne mein 48 ghante ka time lagta hai. Thanks!",
+        "draft_reply": "Aapka certificate 24 ghante ke andar aa jayega. Name correction ke liye 48 ghante lagenge. Thanks for your patience!",
+        "attempts": 2,
+        "guardrail": {
+          "passed": true,
+          "word_count": 19,
+          "expected_language": "hinglish",
+          "detected_language": "hinglish",
+          "violations": []
+        }
+      },
+      {
+        "message_id": "M006",
+        "intent": "login_issue",
+        "customer_message": "hello sir, otp nahi aa raha login ke liye asap",
+        "draft_reply": "Hello sir, OTP aane mein kuch der lag sakta hai. 1-2 minutes wait karke try karein. Network ya DND check karein, aur app restart karein.",
         "attempts": 1,
         "guardrail": {
           "passed": true,
@@ -1668,28 +1682,14 @@
         }
       },
       {
-        "message_id": "M006",
-        "intent": "login_issue",
-        "customer_message": "hello sir, otp nahi aa raha login ke liye asap",
-        "draft_reply": "Hello, aap 1-2 minutes wait karke phir se try karein. Network, DND ya registered number/email check karein. Agar issue hai toh app restart karein.",
-        "attempts": 1,
-        "guardrail": {
-          "passed": true,
-          "word_count": 24,
-          "expected_language": "hinglish",
-          "detected_language": "hinglish",
-          "violations": []
-        }
-      },
-      {
         "message_id": "M061",
         "intent": "course_access",
         "customer_message": "Hello sir, module 3 locked even after payment? thanks",
-        "draft_reply": "Hello, we'll unlock module 3 for you. Please wait a moment. If the issue persists, restart the app or check your network. Thanks for your patience.",
+        "draft_reply": "Hello, we're sorry for the trouble. Please try logging out and back in. If the issue persists, contact support for further assistance.",
         "attempts": 1,
         "guardrail": {
           "passed": true,
-          "word_count": 26,
+          "word_count": 22,
           "expected_language": "english",
           "detected_language": "english",
           "violations": []
@@ -1699,11 +1699,11 @@
         "message_id": "M021",
         "intent": "price_question",
         "customer_message": "sir Data Analytics course itna mehenga kyun hai? asap",
-        "draft_reply": "Sir, Data Analytics course Rs 249 per course aur Data Analytics Pro Rs 1,499 hai. No discount codes right now, EMI not available.",
+        "draft_reply": "Sir, standard courses Rs 249 aur Data Analytics Pro Rs 1,499 hai. No discount codes right now, EMI bhi available nahi hai.",
         "attempts": 1,
         "guardrail": {
           "passed": true,
-          "word_count": 23,
+          "word_count": 22,
           "expected_language": "hinglish",
           "detected_language": "hinglish",
           "violations": []
@@ -1713,11 +1713,11 @@
         "message_id": "M025",
         "intent": "price_question",
         "customer_message": "Hi, is there any discount code pls",
-        "draft_reply": "Hi, our courses are priced at Rs 249 each. Data Analytics Pro is Rs 1,499. Currently, no discount codes are available, and EMI is not an option.",
+        "draft_reply": "Hi, standard courses are Rs 249 per course and Data Analytics Pro is Rs 1,499. No discount codes right now; EMI not available.",
         "attempts": 1,
         "guardrail": {
           "passed": true,
-          "word_count": 27,
+          "word_count": 23,
           "expected_language": "english",
           "detected_language": "english",
           "violations": []
@@ -1727,11 +1727,11 @@
         "message_id": "M022",
         "intent": "job_guarantee_question",
         "customer_message": "after certificate will companies call me ?",
-        "draft_reply": "Our course provides skills, a certificate, and practice. We can't guarantee a job, placement, or internship.",
+        "draft_reply": "We can't promise a job, but our course offers skills, a certificate, and practice.",
         "attempts": 1,
         "guardrail": {
           "passed": true,
-          "word_count": 16,
+          "word_count": 14,
           "expected_language": "english",
           "detected_language": "english",
           "violations": []
@@ -1758,126 +1758,133 @@
         "items_processed": 25,
         "input_tokens": 1533,
         "output_tokens": 391,
-        "latency_ms": 1551.04
+        "latency_ms": 1650.53
       },
       {
         "stage": "classify_batch",
         "items_processed": 25,
         "input_tokens": 1476,
         "output_tokens": 362,
-        "latency_ms": 1325.88
+        "latency_ms": 1690.54
       },
       {
         "stage": "classify_repair",
         "items_processed": 1,
         "input_tokens": 864,
         "output_tokens": 20,
-        "latency_ms": 601.19
+        "latency_ms": 573.29
       },
       {
         "stage": "classify_repair",
         "items_processed": 1,
         "input_tokens": 866,
         "output_tokens": 20,
-        "latency_ms": 653.43
+        "latency_ms": 835.04
       },
       {
         "stage": "classify_batch",
         "items_processed": 25,
         "input_tokens": 1507,
         "output_tokens": 394,
-        "latency_ms": 1366.01
+        "latency_ms": 1609.49
       },
       {
         "stage": "classify_batch",
         "items_processed": 25,
         "input_tokens": 1516,
         "output_tokens": 399,
-        "latency_ms": 1505.74
+        "latency_ms": 1674.6
       },
       {
         "stage": "classify_batch",
         "items_processed": 25,
         "input_tokens": 1535,
         "output_tokens": 401,
-        "latency_ms": 1378.94
+        "latency_ms": 1478.03
       },
       {
         "stage": "classify_batch",
         "items_processed": 25,
         "input_tokens": 1537,
         "output_tokens": 393,
-        "latency_ms": 1501.49
+        "latency_ms": 1423.4
       },
       {
         "stage": "classify_batch",
         "items_processed": 23,
         "input_tokens": 1459,
         "output_tokens": 362,
-        "latency_ms": 1489.86
+        "latency_ms": 1664.01
       },
       {
         "stage": "draft",
         "items_processed": 1,
-        "input_tokens": 735,
-        "output_tokens": 40,
-        "latency_ms": 2036.47
+        "input_tokens": 844,
+        "output_tokens": 39,
+        "latency_ms": 1831.42
       },
       {
         "stage": "draft",
         "items_processed": 1,
-        "input_tokens": 729,
-        "output_tokens": 38,
-        "latency_ms": 742.02
-      },
-      {
-        "stage": "draft",
-        "items_processed": 1,
-        "input_tokens": 711,
-        "output_tokens": 53,
-        "latency_ms": 1216.31
-      },
-      {
-        "stage": "draft",
-        "items_processed": 1,
-        "input_tokens": 700,
-        "output_tokens": 55,
-        "latency_ms": 1226.48
-      },
-      {
-        "stage": "draft",
-        "items_processed": 1,
-        "input_tokens": 697,
-        "output_tokens": 50,
-        "latency_ms": 982.91
-      },
-      {
-        "stage": "draft",
-        "items_processed": 1,
-        "input_tokens": 690,
-        "output_tokens": 43,
-        "latency_ms": 949.05
-      },
-      {
-        "stage": "draft",
-        "items_processed": 1,
-        "input_tokens": 708,
+        "input_tokens": 838,
         "output_tokens": 44,
-        "latency_ms": 1119.06
+        "latency_ms": 1022.33
       },
       {
         "stage": "draft",
         "items_processed": 1,
-        "input_tokens": 699,
-        "output_tokens": 49,
-        "latency_ms": 764.78
+        "input_tokens": 823,
+        "output_tokens": 53,
+        "latency_ms": 1227.93
       },
       {
         "stage": "draft",
         "items_processed": 1,
-        "input_tokens": 689,
-        "output_tokens": 32,
-        "latency_ms": 675.01
+        "input_tokens": 785,
+        "output_tokens": 36,
+        "latency_ms": 883.22
+      },
+      {
+        "stage": "draft_repair",
+        "items_processed": 1,
+        "input_tokens": 875,
+        "output_tokens": 45,
+        "latency_ms": 1218.56
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 782,
+        "output_tokens": 52,
+        "latency_ms": 1055.35
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 775,
+        "output_tokens": 37,
+        "latency_ms": 782.43
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 797,
+        "output_tokens": 43,
+        "latency_ms": 957.87
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 788,
+        "output_tokens": 43,
+        "latency_ms": 799.09
+      },
+      {
+        "stage": "draft",
+        "items_processed": 1,
+        "input_tokens": 774,
+        "output_tokens": 28,
+        "latency_ms": 732.48
       }
     ],
     "cost_report": {
@@ -1899,25 +1906,25 @@
         "cost_inr": 0.075495
       },
       "drafting": {
-        "calls": 9,
-        "input_tokens": 6358,
-        "output_tokens": 404,
-        "cost_usd": 0.00047844,
-        "cost_inr": 0.044366
+        "calls": 10,
+        "input_tokens": 8081,
+        "output_tokens": 420,
+        "cost_usd": 0.00058566,
+        "cost_inr": 0.054308
       },
       "total": {
-        "calls": 18,
-        "input_tokens": 18651,
-        "output_tokens": 3146,
-        "cost_usd": 0.00129258,
-        "cost_inr": 0.11986
+        "calls": 19,
+        "input_tokens": 20374,
+        "output_tokens": 3162,
+        "cost_usd": 0.0013998,
+        "cost_inr": 0.129803
       },
       "classification_per_1000_usd": 0.00407068,
       "classification_per_1000_inr": 0.377474,
       "projected_naive_1by1_classify_per_1000_usd": 0.03546312,
       "projected_naive_1by1_classify_per_1000_inr": 3.288495,
-      "projected_full_classify_plus_draft_per_1000_usd": 0.05723067,
-      "projected_full_classify_plus_draft_per_1000_inr": 5.307
+      "projected_full_classify_plus_draft_per_1000_usd": 0.06914401,
+      "projected_full_classify_plus_draft_per_1000_inr": 6.411724
     },
     "intent_counts": {
       "certificate_not_received": 24,
@@ -1929,6 +1936,6 @@
       "refund_request": 26,
       "stop_messages": 33
     },
-    "repair_calls": 2
+    "repair_calls": 3
   }
 }

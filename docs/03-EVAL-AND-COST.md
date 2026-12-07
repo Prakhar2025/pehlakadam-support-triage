@@ -85,16 +85,16 @@ tiered routing (`us.amazon.nova-micro-v1:0` classifier at `$0.035/$0.14` per 1M,
 
 | Mode | Calls (per 200) | Input Tokens | Output Tokens | USD / 1,000 msgs | INR / 1,000 msgs |
 |---|---|---|---|---|---|
-| Batched 25/call (no cache) | 11 | 14,725 | 3,175 | `$0.004799` | `Rs 0.4450` |
+| Batched 25/call (no cache) | 10 | 13,859 | 3,170 | `$0.004644` | `Rs 0.4307` |
 | Batched 25/call (with dedup cache) | 9 | 12,293 | 2,742 | `$0.004071` | `Rs 0.3775` |
 | Naive 1-by-1 baseline (projected) | 200 | - | - | `$0.035463` | `Rs 3.2885` |
-| Full classify + draft all 1,000 | - | - | - | `$0.057231` | `Rs 5.3070` |
+| Full classify + draft all 1,000 | - | - | - | `$0.069144` | `Rs 6.4117` |
 
-Note on `Calls (per 200)`: Uncached `200` rows ran across `8` batch calls (`25/call`) + `3`
-single-item `classify_repair` calls (`11` total). Dedup caching reduced `200` rows to `173`
+Note on `Calls (per 200)`: Uncached `200` rows ran across `8` batch calls (`25/call`) + `2`
+single-item `classify_repair` calls (`10` total). Dedup caching reduced `200` rows to `173`
 unique normalized messages across `7` batch calls (`6 * 25 + 23`) + `2` `classify_repair` calls
 (`9` total) while maintaining `200/200` ID coverage. Drafting covered all `10` selected IDs
-(`9` `Nova Lite` calls + `1` `$0` deterministic `stop_messages` template), passing `10/10`
-guardrails on attempt 1.
+(`9` `Nova Lite` initial calls + `1` self-repair retry on `M005` + `1` `$0` deterministic
+`stop_messages` template), passing `10/10` guardrails.
 
 

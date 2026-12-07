@@ -104,7 +104,7 @@
     ],
     "per_intent": {
       "payment_failed": {
-        "rule_text": "Payment failed with money debited: reassure the user that debited money auto-reverses within 5-7 working days and ask for their UPI transaction ID. Focus on the 5-7 working day auto-reversal; do NOT promise an instant refund or assure a separate refund.",
+        "rule_text": "Payment failed with money debited: reassure the user that debited money auto-reverses within exact phrase '5-7 working days' (always keep '5-7 working days' verbatim, even in Hinglish) and ask for their exact 'UPI transaction ID'. Focus on the 5-7 working day auto-reversal; do NOT promise an instant refund or assure a separate refund.",
         "required_any_groups": [
           ["5-7", "5 to 7"],
           ["working day", "working days", "business day", "business days"],
@@ -124,13 +124,19 @@
         ]
       },
       "refund_request": {
-        "rule_text": "Refunds: full refund within 7 days of purchase if under 30% of the course is watched; otherwise no refund, offer a course switch.",
+        "rule_text": "Refunds: full refund within 7 days of purchase (in Hinglish say 'purchase ke 7 din ke andar', never say '7 din pehle') if under 30% of the course is watched; otherwise state clearly no refund and offer a course switch.",
         "required_any_groups": [
           ["7 day", "7 days", "7 din", "saat din"],
           ["30%", "30 percent"],
           ["switch", "change", "exchange", "doosra", "dusra", "other course"]
         ],
-        "forbidden_phrases": ["instant refund", "unconditional refund"]
+        "forbidden_phrases": [
+          "instant refund",
+          "unconditional refund",
+          "7 din pehle",
+          "saat din pehle",
+          "days pehle"
+        ]
       },
       "certificate_not_received": {
         "rule_text": "Certificates are issued within 24 hours of passing the final test; name corrections take 48 hours.",
@@ -151,7 +157,7 @@
         "forbidden_phrases": []
       },
       "price_question": {
-        "rule_text": "Prices: Rs 249 per course; Data Analytics Pro Rs 1,499; no discount codes right now; EMI not available.",
+        "rule_text": "Prices: standard courses are Rs 249 per course; Data Analytics Pro is Rs 1,499; no discount codes right now; EMI not available.",
         "required_any_groups": [
           ["249"],
           ["1,499", "1499"],
