@@ -238,3 +238,29 @@ def test_guard_supports_live_added_intent_via_config_only(config: PolicyConfig) 
         config=extended,
     )
     assert res.passed
+
+
+def test_guard_blocks_payment_failed_denial_and_hinglish_typos(config: PolicyConfig) -> None:
+    wrong_denial = validate_reply(
+        intent=Intent.PAYMENT_FAILED,
+        customer_message="sir paisa kat gaya but course nahi khula asap",
+        reply=(
+            "Aapka paisa 5-7 working days me auto-reverse ho jayega, lekin refund nahi hoga. "
+            "Kripya UPI transaction ID share karein."
+        ),
+        config=config,
+    )
+    assert not wrong_denial.passed
+    assert any(v.rule == "intent_banned_phrase" for v in wrong_denial.violations)
+
+    typo_brand = validate_reply(
+        intent=Intent.PRICE_QUESTION,
+        customer_message="Bhai course prices batao",
+        reply=(
+            "Pehle Kadam ka har kurs Rs 249 aur Data Analytics Pro Rs 1,499 ka hai; "
+            "abhi koi discount code ya EMI nahi hai."
+        ),
+        config=config,
+    )
+    assert not typo_brand.passed
+    assert any(v.rule == "global_banned_phrase" for v in typo_brand.violations)

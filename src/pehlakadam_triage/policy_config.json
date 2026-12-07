@@ -14,10 +14,11 @@
   "intent_definitions": {
     "payment_failed": {
       "description": "Payment transaction failed, shows payment pending, or money/UPI amount was debited without course activation.",
-      "boundary_note": "Use payment_failed when money was deducted or transaction failed/pending. If payment succeeded earlier and a specific module is locked or videos/audio fail to load, use course_access.",
+      "boundary_note": "Use payment_failed whenever money/UPI amount was deducted or debited, paisa kat gaya, or transaction failed/pending, EVEN IF the message also says 'access nahi mila'. Only use course_access if payment succeeded earlier and a specific module is locked or videos/audio fail to load.",
       "examples": [
         "sir paisa kat gaya but course nahi khula asap",
-        "I paid 249 but it shows payment pending"
+        "I paid 249 but it shows payment pending",
+        "Please help. UPI se pay kiya, amount deducted, access nahi mila asap"
       ]
     },
     "refund_request": {
@@ -97,17 +98,30 @@
       "promise you a job",
       "promise a job",
       "promise placement",
-      "promise an internship"
+      "promise an internship",
+      "pehle kadam",
+      "kurs"
     ],
     "per_intent": {
       "payment_failed": {
-        "rule_text": "Payment failed with money debited: auto-reversal within 5-7 working days; ask for the UPI transaction ID; never promise an instant refund.",
+        "rule_text": "Payment failed with money debited: reassure the user that debited money auto-reverses within 5-7 working days and ask for their UPI transaction ID. Focus on the 5-7 working day auto-reversal; do NOT promise an instant refund or assure a separate refund.",
         "required_any_groups": [
           ["5-7", "5 to 7"],
           ["working day", "working days", "business day", "business days"],
           ["upi"]
         ],
-        "forbidden_phrases": ["instant refund", "immediate refund", "turant refund"]
+        "forbidden_phrases": [
+          "instant refund",
+          "immediate refund",
+          "turant refund",
+          "refund nahi",
+          "no refund",
+          "not refund",
+          "wont refund",
+          "won't refund",
+          "assur",
+          "refund milega"
+        ]
       },
       "refund_request": {
         "rule_text": "Refunds: full refund within 7 days of purchase if under 30% of the course is watched; otherwise no refund, offer a course switch.",
@@ -185,6 +199,10 @@
         ],
         "max_lines": 1,
         "max_sentences": 1,
+        "deterministic_templates": {
+          "hinglish": "Aapko messages se unsubscribe kar diya gaya hai.",
+          "english": "You have been unsubscribed from our messages."
+        },
         "forbidden_phrases": [
           "rs 249",
           "rs 1,499",

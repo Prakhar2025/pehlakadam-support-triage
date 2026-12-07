@@ -14,7 +14,7 @@ hard policy constraints before a row ever enters the output sheet.
 ```mermaid
 flowchart LR
     CSV["support_messages_200.csv<br/>(200 Hinglish/English msgs)"] --> NORM["Normalizer & Dedup Cache<br/>(case/punctuation folding)"]
-    POL["policy.json + prompts/<br/>(declarative 8 intents & 7 rules)"] --> CLS["Batched LLM Tagger<br/>(25 msgs/call, Bedrock Nova Micro)"]
+    POL["policy_config.json<br/>(declarative 8 intents & 7 rules)"] --> CLS["Batched LLM Tagger<br/>(25 msgs/call, Bedrock Nova Micro)"]
     NORM --> CLS
     CLS --> IDCHK{"All 200 IDs valid<br/>& in 8 intents?"}
     IDCHK -- "Missing/Invalid" --> RETRY["Single-item repair retry"]

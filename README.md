@@ -17,7 +17,7 @@ measured token accounting, and all 7 reply policy invariants before export.
 ```mermaid
 flowchart LR
     CSV["support_messages_200.csv"] --> NORM["Normalizer & Dedup Cache"]
-    POL["policy_config.json + prompts/"] --> CLS["Batched LLM Classifier<br/>(25 msgs/call, Bedrock Nova Micro)"]
+    POL["policy_config.json<br/>(single source of truth)"] --> CLS["Batched LLM Classifier<br/>(25 msgs/call, Bedrock Nova Micro)"]
     NORM --> CLS
     CLS --> GUARD_ID{"200/200 IDs<br/>& 8 Intents Valid?"}
     GUARD_ID -- "Repair" --> CLS
