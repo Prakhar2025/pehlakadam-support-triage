@@ -4,6 +4,10 @@ Automated Hinglish/English WhatsApp support triage, policy-checked reply draftin
 token-cost engine, and interactive FastAPI audit console for the Beep **Gen AI Tools &
 Automation** task.
 
+## Live Console & Workflow Demo (80s Walkthrough)
+
+https://github.com/user-attachments/assets/3d93887f-a288-4053-a75f-e5e0d578c5ab
+
 ## Verified Results (Measured on `support_messages_200.csv`)
 
 - **Classification coverage:** `200 / 200` messages verified with `0` normalized core-text
