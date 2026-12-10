@@ -11,7 +11,9 @@ https://github.com/user-attachments/assets/3d93887f-a288-4053-a75f-e5e0d578c5ab
 ## Verified Results (Measured on `support_messages_200.csv`)
 
 - **Classification coverage:** `200 / 200` messages verified with `0` normalized core-text
-  cluster inconsistencies (`out/pehlakadam_results.csv`, `out/eval_report.md`).
+  cluster inconsistencies (`out/pehlakadam_results.csv`, `out/eval_report.md`). Because Beep's
+  private 200-label key is not shipped, this measures internal consistency across all `173`
+  unique message shapes rather than external ground-truth accuracy.
 - **Draft compliance:** `10 / 10` policy-verified replies (covering all 8 intents + Hinglish/English
   parity) passed deterministic guardrails (`9` on attempt 1, `1` auto-repaired on attempt 2).
 - **Tiered model architecture:**
